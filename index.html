@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio di Statistica</title>
+<meta name="claude:search" content="Sistema di studio interattivo per un corso universitario di Statistica descrittiva e inferenziale, diviso in undici moduli. Ogni modulo ha sintesi, formule, esempio svolto, trappole e quiz corretto al momento; ci sono flashcard a ripetizione dilazionata, un formulario ricercabile e calcolatrici per gli esercizi. Pagina bianca a blocchi verde smeraldo e rosa, come una confezione di farmaco; simile a un quaderno di ripasso o a un'app di quiz e flashcard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#e9f4ee);--mut:light-dark(#45514c,#a3b8ad);--em:#00a86b;--emb:light-dark(#00a86b,#0a6644);--emt:light-dark(#04140d,#effff6);--pk:light-dark(#ffd6e0,#4a1f2e);--tr:light-dark(#e5efe9,#163529);--hot:#e0336f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(32px,5.2vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,28px)}
+p{margin:0 0 .8em}
+ul,ol{padding-left:1.2em}
+li{margin:.35em 0}
+small{font-size:13px;color:var(--mut);display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.8vw,19px);max-width:62ch}
+.mut{color:var(--mut)}
+.box{border:2px solid var(--ink);background:var(--bg)}
+.scroll{overflow-x:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.top{background:var(--emb);color:var(--emt);padding:0 max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.brand{font-weight:800;font-size:20px;text-decoration:none;padding:12px 0}
+.top nav{display:flex;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;font-weight:600;min-height:48px;padding:0 14px;display:flex;align-items:center}
+.top nav a.on{background:var(--emt);color:var(--emb)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+textarea{min-height:88px;resize:vertical}
+label{font-weight:600;display:block;margin-bottom:4px}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 24px}
+.kpi b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1}
+.kpi span{font-size:14px;color:var(--mut)}
+.today{background:var(--pk);padding:20px;display:grid;gap:10px}
+.today h2{margin:0 0 4px}
+.today .btn{justify-content:flex-start;text-align:left}
+.route{list-style:none;margin:0;padding:0}
+.route li{margin:0;border-top:2px solid var(--ink)}
+.route li:first-child{border-top:0}
+.route a{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(110px,190px);gap:4px 14px;align-items:center;padding:12px 16px;text-decoration:none}
+.route a:hover{background:var(--pk)}
+.no{font-weight:800;font-size:30px;line-height:1}
+.tt b{display:block;font-size:17px}
+.bar{display:block;height:10px;background:var(--tr)}
+.bar i{display:block;height:100%;background:var(--em)}
+.green{background:var(--emb);color:var(--emt)}
+.green .mut,.green small{color:inherit}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s}
+.steps li{margin:0;padding:16px 18px 18px;border:2px solid currentColor;margin:-1px;counter-increment:s}
+.steps li::before{content:counter(s);font-weight:800;font-size:34px;line-height:1;display:block;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.head{background:var(--emb);color:var(--emt)}
+.head .lead{opacity:.95}
+.kick{font-weight:600;margin-bottom:8px}
+.sub{display:flex;gap:8px;margin-top:20px}
+.sub button{flex:none;font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;max-width:720px;margin-top:16px}
+.pick label{grid-column:1/-1;margin:0}
+.head input,.head select{background:var(--bg);color:var(--ink);border-color:var(--emt)}
+.head .btn{background:var(--emt);color:var(--emb);border-color:var(--emt)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.sin p{max-width:68ch}
+.keys li::marker{color:var(--em)}
+.frm{padding:18px}
+.f{padding:12px 0;border-top:1px solid var(--tr)}
+.f:first-of-type{border-top:0}
+.f b{display:block}
+.katex-display{overflow-x:auto;overflow-y:hidden;margin:.4em 0;padding:2px 0}
+.pinkb{background:var(--pk)}
+.pinkb ol{max-width:76ch}
+.err{padding:18px;background:var(--pk)}
+.q{padding:16px 18px;margin-bottom:12px}
+.q.good{border-color:var(--em)}
+.q.bad{border-color:var(--hot)}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){background:var(--tr)}
+.opt.ok{background:var(--em);color:#04140d;border-color:var(--em);opacity:1}
+.opt.ko{background:var(--pk);color:var(--ink);opacity:1}
+.opt:disabled{cursor:default}
+.num{display:grid;grid-template-columns:minmax(0,220px) auto;gap:8px}
+.sol:not(:empty){margin-top:12px;padding-top:10px;border-top:1px solid var(--tr)}
+.score{font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 6px;background:var(--tr)}
+.endq{padding:18px;background:var(--pk)}
+.endq b{font-size:36px;margin-right:8px}
+.nav2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.fc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.card{padding:clamp(20px,3vw,32px);min-height:320px;display:flex;flex-direction:column;gap:16px}
+.front{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2}
+.back{font-size:18px;padding:16px;background:var(--tr)}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.done{padding:24px}
+.boxes{padding:18px}
+.bx{display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bx b{text-align:right}
+.fg{margin-bottom:28px}
+.fg h2 a{text-decoration:none}
+.fr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 20px;padding:12px 16px;border-top:1px solid var(--tr)}
+.fr:first-child{border-top:0}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.calc{padding:18px;display:grid;gap:10px;align-content:start}
+.calc h2{margin:0}
+.out{border-top:2px solid var(--ink);padding-top:10px}
+.out dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin:0}
+.out dt{color:var(--mut)}
+.out dd{margin:0;font-weight:700;text-align:right}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--tr)}
+th:first-child,td:first-child{text-align:left}
+.warn{color:var(--hot);font-weight:700}
+.errl li{padding:14px 16px}
+footer{border-top:2px solid var(--ink)}
+footer p{max-width:80ch;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hg,.two,.fc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.route a{grid-template-columns:40px minmax(0,1fr)}.route .pr{grid-column:2}.fr{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#percorso">Statistica · studio</a>
+<nav aria-label="Sezioni"><a href="#percorso">Percorso</a><a href="#formulario">Formulario</a><a href="#quiz">Quiz</a><a href="#flashcard">Flashcard</a><a href="#laboratorio">Laboratorio</a><a href="#errata">Errata</a></nav></div></header>
+<main id="app"><section class="band"><div class="wrap"><h1>Statistica, dalla prima tabella al modello AR</h1><p class="lead">Caricamento del percorso di studio…</p></div></section></main>
+<footer class="band"><div class="wrap"><p>Costruito dalle 38 dispense del corso: sintesi, esempi e domande sono riformulati, non copiati. Nelle dispense le formule sono immagini, quindi qui sono ricostruite con la notazione del corso: in caso di dubbio fa fede la dispensa. Le lezioni 1, 27 e 29 (introduzione ed esercitazioni) non hanno dispensa. I tuoi progressi restano solo in questo browser.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const M=[
+{id:1,t:R`Dati e distribuzioni`,l:R`Lezioni 2–6`,y:R`Si parte da qui: il tipo di carattere decide ogni tabella, grafico e indice che verrà.`,
+s:R`<p>Ogni analisi parte da tre parole: l'<b>unità statistica</b> (chi o cosa osservi: una persona, un'azienda, un giorno), il <b>carattere</b> (cosa rilevi: età, settore, fatturato) e le <b>modalità</b> (i valori che il carattere assume). Riconoscere il tipo di carattere è il primo passo, perché decide quali tabelle, grafici e indici potrai usare in tutto il resto del corso.</p><p>Una <b>distribuzione di frequenza</b> riassume i dati contando quante unità presentano ciascuna modalità. Frequenze relative e percentuali servono a confrontare collettivi di dimensione diversa; le cumulate rispondono a domande come «al massimo» o «almeno» e hanno senso solo se le modalità hanno un ordine.</p><p>Il grafico si sceglie in base al tipo di carattere. Per i continui raggruppati in classi si usa l'<b>istogramma</b>, dove conta l'<b>area</b>: l'altezza è la densità di frequenza, cioè la frequenza divisa per l'ampiezza della classe.</p>`,
+k:[R`Qualitativi: <b>sconnessi</b> (nominali: solo = e ≠) oppure <b>ordinabili</b> (ordinali: anche &lt; e &gt;).`,R`Quantitativi: <b>discreti</b> (valori isolati, conteggi) oppure <b>continui</b> (misure). Scala di intervalli (zero convenzionale, es. °C) o di rapporti (zero assoluto, es. peso, reddito).`,R`Frequenze assolute $n_i$, relative $f_i$, percentuali $p_i$. Le relative fanno perdere l'informazione su $n$.`,R`Cumulate $N_i$, $F_i$ solo per caratteri almeno ordinabili. «Più di $x_i$» = $n-N_i$.`,R`Grafici: barre o torta per i sconnessi (meglio le barre), barre in ordine per gli ordinabili, aste per i discreti, istogramma per i continui in classi.`,R`Le classi possono avere ampiezze diverse e l'ultima può essere aperta (es. «oltre 60»).`],
+f:[[R`Frequenza relativa`,R`f_i=\frac{n_i}{n},\qquad \sum f_i=1`,''],[R`Frequenza percentuale`,R`p_i=100\,f_i`,''],[R`Frequenza cumulata`,R`N_i=\sum_{j\le i}n_j,\qquad F_i=\frac{N_i}{n}`,R`Solo se le modalità sono ordinabili.`],[R`Ampiezza di classe`,R`a_i=x_{i+1}-x_i`,''],[R`Densità di frequenza`,R`l_i=\frac{n_i}{a_i}`,R`Altezza del rettangolo dell'istogramma: l'area vale $n_i$.`],[R`Angolo nel grafico a torta`,R`\alpha_i=360^\circ\cdot f_i`,'']],
+e:{t:R`giorni di malattia di 246 lavoratori`,q:R`Giorni di assenza: 0 giorni → 35 lavoratori, 1 → 51, 2 → 113, 3 → 47. Completa la tabella e trova quanti sono stati assenti più di un giorno.`,p:[R`Totale: $n=35+51+113+47=246$.`,R`Cumulate: $N=35,\ 86,\ 199,\ 246$.`,R`Percentuali: $14\%,\ 21\%,\ 46\%,\ 19\%$; cumulate $14,\ 35,\ 81,\ 100$.`,R`«Più di 1 giorno» = tutti meno chi ne ha fatti al massimo 1: $246-N_2=246-86=160$, cioè il 65%.`]},
+w:[R`Il voto d'esame è quantitativo discreto; l'anno di corso e il titolo di studio sono qualitativi ordinabili.`,R`Nell'istogramma con classi di ampiezza diversa l'altezza è la densità $l_i$, non $n_i$.`,R`Cumulate e quartili non hanno senso per caratteri sconnessi (coltura praticata, paese, sport).`,R`Dalle percentuali si torna alle frequenze assolute solo se si conosce $n$.`,R`La torta non va usata per i quantitativi e, di norma, nemmeno per gli ordinabili.`],
+q:[{q:R`Il titolo di studio (licenza media, diploma, laurea…) è un carattere:`,o:[R`qualitativo sconnesso`,R`qualitativo ordinabile`,R`quantitativo discreto`,R`quantitativo continuo`],a:1,s:R`Le modalità sono parole, ma hanno un ordine naturale.`},
+{q:R`Il voto di un esame universitario (da 18 a 30) è un carattere:`,o:[R`qualitativo ordinabile`,R`quantitativo continuo`,R`quantitativo discreto`,R`qualitativo sconnesso`],a:2,s:R`È un numero intero su cui hanno senso somme e medie.`},
+{q:R`La temperatura in gradi Celsius è misurata su una scala:`,o:[R`di rapporti`,R`di intervalli`,R`nominale`,R`ordinale`],a:1,s:R`Lo zero è convenzionale: 20 °C non è «il doppio» di 10 °C.`},
+{q:R`Una classe va da 10 a 50 e contiene 80 unità. Qual è la densità di frequenza?`,n:2,t:.01,s:R`$a=50-10=40$; $l=80/40=2$.`},
+{q:R`Su 246 lavoratori, $N_2=86$ hanno fatto al massimo 1 giorno di malattia. Quanti ne hanno fatti più di 1?`,n:160,t:0,s:R`$246-86=160$.`},
+{q:R`Quale grafico è adatto a un carattere quantitativo discreto, come il numero di figli?`,o:[R`istogramma`,R`diagramma ad aste`,R`grafico a torta`,R`nessuno`],a:1,s:R`L'istogramma è per i continui in classi; le aste mostrano frequenze concentrate in valori isolati.`},
+{q:R`In un istogramma la frequenza di una classe è rappresentata da:`,o:[R`l'altezza del rettangolo`,R`la base del rettangolo`,R`l'area del rettangolo`,R`il punto centrale della classe`],a:2,s:R`Area = base × altezza = $a_i\cdot l_i=n_i$.`},
+{q:R`In un grafico a torta, una modalità con frequenza relativa 0,25 occupa un angolo di quanti gradi?`,n:90,t:0,s:R`$360^\circ\cdot0{,}25=90^\circ$.`}],
+c:[[R`Differenza tra carattere e modalità`,R`Il carattere è ciò che si rileva (es. sesso); le modalità sono i valori che può assumere (maschio, femmina).`],[R`Qualitativo sconnesso vs ordinabile`,R`Sconnesso: modalità senza ordine (colore, sport). Ordinabile: con un ordine naturale (titolo di studio, giudizio).`],[R`Scala di intervalli vs scala di rapporti`,R`Intervalli: zero convenzionale, contano solo le differenze (°C). Rapporti: zero assoluto, hanno senso anche i rapporti (peso, reddito).`],[R`Quando si possono calcolare le frequenze cumulate?`,R`Solo se le modalità sono almeno ordinabili.`],[R`Cos'è la densità di frequenza?`,R`$l_i=n_i/a_i$: frequenza per unità di ampiezza; è l'altezza dei rettangoli dell'istogramma.`],[R`Perché le barre sono spesso meglio della torta?`,R`L'occhio confronta meglio le lunghezze che gli angoli.`],[R`Come passo dalle cumulate alle frequenze semplici?`,R`Per differenza: $n_i=N_i-N_{i-1}$.`]]},
+
+{id:2,t:R`Indici di posizione`,l:R`Lezioni 7–10`,y:R`Riassume una distribuzione in un solo valore tipico: moda, mediana, quantili, media.`,
+s:R`<p>Gli indici di posizione riassumono una distribuzione in un valore «tipico». Le <b>medie analitiche</b> (aritmetica, geometrica, quadratica) usano tutti i dati e richiedono un carattere quantitativo; le <b>medie di posizione</b> (moda, mediana, quantili) dipendono solo dall'ordine o dalla frequenza delle modalità.</p><p>La <b>moda</b> è la modalità più frequente e si calcola per qualsiasi carattere. La <b>mediana</b> divide i dati ordinati in due metà e richiede almeno un ordine; i <b>quantili</b> generalizzano l'idea (quartili, decili, percentili). La <b>media aritmetica</b> è il baricentro: gli scarti da essa si annullano, ma è sensibile ai valori estremi.</p><p>Confrontare media, mediana e moda rivela la forma della distribuzione: se coincidono è simmetrica, se la media supera la mediana c'è una coda lunga a destra (asimmetria positiva).</p>`,
+k:[R`La mediana è un <b>valore</b>, non una posizione: prima si ordina, poi si trova la posizione, poi si legge il valore.`,R`$n$ dispari: posizione $(n+1)/2$. $n$ pari: posizioni $n/2$ e $n/2+1$; se numerico si fa la semisomma, se qualitativo ordinabile ci sono due mediane.`,R`Con le cumulate: mediana = prima modalità con $F_i\ge0{,}5$; $Q_1$ con $F_i\ge0{,}25$; $Q_3$ con $F_i\ge0{,}75$.`,R`Con classi di ampiezza diversa la classe modale è quella con <b>densità</b> massima; la moda è il suo valore centrale.`,R`La media di dati in classi usa i valori centrali $c_i$: è un'approssimazione.`,R`Proprietà della media: internalità, somma degli scarti nulla, linearità, media di gruppi = media pesata delle medie.`,R`Robustezza: moda e mediana resistono ai valori anomali, la media no. Gerarchia informativa: moda &lt; mediana e quantili &lt; media.`],
+f:[[R`Posizione della mediana`,R`n\ \text{dispari: }\tfrac{n+1}{2}\qquad n\ \text{pari: }\tfrac{n}{2},\ \tfrac{n}{2}+1`,''],[R`Mediana per classi`,R`Me=x_i+\frac{\frac{n}{2}-N_{i-1}}{n_i}\,a_i`,R`$x_i$ è l'estremo inferiore della classe mediana. Per un quantile di ordine $p$ si sostituisce $n/2$ con $n\,p$.`],[R`Media aritmetica`,R`\bar x=\frac{1}{n}\sum x_i\qquad \bar x=\frac{\sum x_in_i}{n}=\sum x_if_i`,''],[R`Media per classi`,R`\bar x\approx\frac{\sum c_in_i}{n},\qquad c_i=\frac{x_i+x_{i+1}}{2}`,''],[R`Media ponderata`,R`\bar x_w=\frac{\sum x_iw_i}{\sum w_i}`,R`Es. voti pesati per i CFU.`],[R`Proprietà della media`,R`\sum(x_i-\bar x)=0\qquad y=a+bx\ \Rightarrow\ \bar y=a+b\bar x`,''],[R`Media di gruppi`,R`\bar x=\frac{\sum_g\bar x_g\,n_g}{n}`,'']],
+e:{t:R`mediana di dati in classi`,q:R`Classi e frequenze: 0–2: 2, 2–5: 4, 5–10: 8, 10–15: 10, 15–20: 6, 20–30: 5, 30–50: 3. Calcola la mediana.`,p:[R`$n=38$: cerchiamo il valore in posizione $n/2=19$.`,R`Cumulate: $2,\ 6,\ 14,\ 24,\dots$ La posizione 19 cade nella classe 10–15, con $N_{i-1}=14$, $n_i=10$, $a_i=5$.`,R`$Me=10+\frac{19-14}{10}\cdot5=12{,}5$.`,R`Lettura: metà delle unità ha un valore fino a 12,5.`]},
+w:[R`Dimenticare di ordinare i dati prima di cercare la mediana.`,R`Rispondere con la posizione (es. «19») invece che con il valore.`,R`Scegliere la classe modale guardando $n_i$ con ampiezze diverse: nell'esempio dei pesi la classe [30,50) ha 20 unità ma densità 1; la modale è [60,65) con densità 4,4.`,R`Calcolare la mediana di un carattere sconnesso: non ha senso.`,R`Con code lunghe o valori anomali la media inganna: aggiungendo 1000 a tredici dati tra 1 e 12 la media passa da 4,92 a 76, la mediana da 4 a 4,5.`],
+x:[R`Lezione 8: nell'esempio degli esami la dispensa scrive $n=19$, ma il totale è 37. La mediana è in posizione 19 e vale comunque 4.`,R`Lezione 9: nell'esercizio con $x$ = 1 (27), 3 (35), 4 (66), 7 (22) la dispensa dà $Q_3=7$. Con $n=150$ la posizione 112,5 cade tra le cumulate 62 e 128, quindi $Q_3=4$.`,R`Lezione 10: nella media per classi delle altezze il prodotto «197,5 × 2» va letto «× 4». Il totale 21.910 e la media 182,58 sono corretti.`],
+q:[{q:R`23 famiglie: 1 figlio (10 famiglie), 2 (8), 3 (3), 4 (1), 5 (1). Numero medio di figli?`,n:1.91,t:.01,s:R`$\sum x_in_i=10+16+9+4+5=44$; $44/23=1{,}91$.`},
+{q:R`Mediana dei voti 20, 23, 22, 19, 27, 30, 25?`,n:23,t:0,s:R`Ordinati: 19, 20, 22, <b>23</b>, 25, 27, 30. Posizione $(7+1)/2=4$.`},
+{q:R`$x$ = 1 (27 volte), 3 (35), 4 (66), 7 (22). Quanto vale $Q_3$?`,n:4,t:0,s:R`$n=150$, posizione $112{,}5$. Cumulate 27, 62, 128, 150: la prima che supera 112,5 è quella di $x=4$.`},
+{q:R`Aggiungi a un insieme di 13 dati il valore 1000. Quale indice cambia di più?`,o:[R`la moda`,R`la mediana`,R`la media aritmetica`,R`nessuno`],a:2,s:R`La media usa tutti i valori ed è trascinata dall'anomalo; mediana e moda quasi non si muovono.`},
+{q:R`Una distribuzione ha media 40 e mediana 32. Che forma ha?`,o:[R`simmetrica`,R`asimmetria positiva (coda a destra)`,R`asimmetria negativa (coda a sinistra)`,R`non si può dire nulla`],a:1,s:R`I pochi valori molto alti spingono la media sopra la mediana.`},
+{q:R`Per un carattere qualitativo sconnesso posso calcolare:`,o:[R`media e mediana`,R`solo la mediana`,R`solo la moda`,R`moda e quartili`],a:2,s:R`Senza ordine non esistono mediana e quantili; senza numeri non esiste la media.`},
+{q:R`Voti 28 (6 CFU), 24 (12 CFU), 30 (9 CFU). Media ponderata?`,n:26.89,t:.01,s:R`$(28\cdot6+24\cdot12+30\cdot9)/27=726/27=26{,}89$.`},
+{q:R`Se a tutti i dati sottrai 5 e poi moltiplichi per 2, la nuova media è:`,o:[R`$\bar x$`,R`$2\bar x-5$`,R`$2\bar x-10$`,R`$2\bar x+5$`],a:2,s:R`$y=2(x-5)=2x-10$, e la media segue la stessa trasformazione lineare.`}],
+c:[[R`Moda: cos'è e per quali caratteri vale?`,R`La modalità con frequenza più alta. Vale per qualsiasi carattere, anche sconnesso; può non essere unica.`],[R`Mediana con $n$ pari e dati numerici`,R`Semisomma dei valori nelle posizioni $n/2$ e $n/2+1$, dopo aver ordinato.`],[R`Mediana con le frequenze cumulate`,R`La prima modalità con $F_i\ge0{,}5$ (cioè $N_i\ge n/2$).`],[R`Formula della mediana per classi`,R`$Me=x_i+\frac{n/2-N_{i-1}}{n_i}\,a_i$, con $x_i$ estremo inferiore della classe mediana.`],[R`Classe modale con ampiezze diverse`,R`Quella con densità $n_i/a_i$ massima, non con $n_i$ massima.`],[R`Perché la media è un baricentro?`,R`La somma degli scarti è zero: $\sum(x_i-\bar x)=0$.`],[R`Media maggiore della mediana: che forma?`,R`Asimmetria positiva, coda lunga a destra.`],[R`Media di due gruppi`,R`$\bar x=(\bar x_1n_1+\bar x_2n_2)/(n_1+n_2)$.`]]},
+
+{id:3,t:R`Variabilità`,l:R`Lezioni 11–13`,y:R`Il centro non basta: serve misurare quanto i dati si disperdono attorno a esso.`,
+s:R`<p>Due distribuzioni possono avere la stessa media ed essere diversissime: 40, 50, 60 e 0, 0, 150 hanno entrambe media 50. La <b>variabilità</b> misura quanto i dati si allontanano tra loro o dal centro. Un buon indice vale 0 solo se i dati sono tutti uguali, cresce con la dispersione e non è mai negativo.</p><p>Il <b>campo di variazione</b> usa solo i due estremi; la <b>differenza interquartile</b> guarda il 50% centrale ed è più robusta. La <b>varianza</b> è la media dei quadrati degli scarti dalla media; lo <b>scarto quadratico medio</b> ne è la radice e torna nell'unità di misura dei dati.</p><p>Per confrontare fenomeni con unità o livelli diversi si usa il <b>coefficiente di variazione</b>, un numero puro. Il <b>punteggio z</b> dice di quante deviazioni standard un dato dista dalla media; il <b>box-plot</b> mostra insieme centro, dispersione e asimmetria.</p>`,
+k:[R`Range $=x_{max}-x_{min}$: semplice, ma dipende solo dagli estremi e non vede come sono distribuiti i dati in mezzo.`,R`$DQ=Q_3-Q_1$: ampiezza del 50% centrale, robusta agli anomali.`,R`Varianza: si usano i quadrati perché la somma degli scarti è sempre zero.`,R`Formula rapida: media dei quadrati meno quadrato della media.`,R`Varianza campionaria: divide per $n-1$ invece che per $n$.`,R`Sommare una costante non cambia la varianza; moltiplicare per $b$ la moltiplica per $b^2$.`,R`Regola empirica per distribuzioni a campana: 68% entro $\pm1\sigma$, 95% entro $\pm2\sigma$, 99,7% entro $\pm3\sigma$. $|z|>2$: dato sospetto; $|z|>3$: quasi certamente anomalo.`,R`Box-plot: minimo, $Q_1$, mediana, $Q_3$, massimo. Baffo destro più lungo = asimmetria positiva.`],
+f:[[R`Campo di variazione`,R`r=x_{max}-x_{min}`,''],[R`Differenza interquartile`,R`DQ=Q_3-Q_1`,''],[R`Varianza`,R`\sigma^2=\frac{\sum(x_i-\bar x)^2n_i}{n}`,''],[R`Varianza, formula semplificata`,R`\sigma^2=\frac{\sum x_i^2n_i}{n}-\bar x^2`,''],[R`Varianza campionaria`,R`s^2=\frac{\sum(x_i-\bar x)^2n_i}{n-1}`,''],[R`Scarto quadratico medio`,R`\sigma=\sqrt{\sigma^2}`,''],[R`Coefficiente di variazione`,R`CV=\frac{\sigma}{|\bar x|}\cdot100`,''],[R`Standardizzazione`,R`z_i=\frac{x_i-\bar x}{\sigma}`,R`I punteggi $z$ hanno media 0 e sqm 1.`],[R`Trasformazioni lineari`,R`Y=a+bX\ \Rightarrow\ \sigma_Y^2=b^2\sigma_X^2,\quad\sigma_Y=|b|\,\sigma_X`,'']],
+e:{t:R`varianza di quattro valori`,q:R`Calcola varianza, scarto quadratico medio e CV di 6, 2, 7, 17.`,p:[R`Media: $32/4=8$.`,R`Scarti: $-2,\ -6,\ -1,\ 9$ (somma 0). Quadrati: $4+36+1+81=122$.`,R`$\sigma^2=122/4=30{,}5$. Controllo con la formula rapida: $\sum x^2=378$, $378/4-8^2=94{,}5-64=30{,}5$.`,R`$\sigma=\sqrt{30{,}5}=5{,}52$; $CV=5{,}52/8\cdot100=69\%$.`]},
+w:[R`Confondere varianza (unità al quadrato) e sqm (stessa unità dei dati).`,R`Usare la varianza per confrontare fenomeni con unità diverse: serve il CV.`,R`Pensare che la standardizzazione serva a confrontare variabilità: tutte le variabili standardizzate hanno sqm 1.`,R`Con dati negativi sbagliare il segno: temperature da −12 a −1 danno $r=-1-(-12)=11$.`],
+x:[R`Lezione 13: nell'esempio dei 93 stabilimenti la varianza è stampata come 1,11; il calcolo $110{,}92/93$ dà 1,19.`],
+q:[{q:R`Varianza (di popolazione) di 6, 2, 7, 17?`,n:30.5,t:.01,s:R`Media 8; somma dei quadrati degli scarti 122; $122/4=30{,}5$.`},
+{q:R`Temperature minime: −2, −1, −5, −8, −6, −12, −1. Campo di variazione?`,n:11,t:0,s:R`$-1-(-12)=11$.`},
+{q:R`Prezzi con media 2,52 € e sqm 0,37 €. Coefficiente di variazione in %?`,n:14.7,t:.2,s:R`$0{,}37/2{,}52\cdot100\approx14{,}7\%$.`},
+{q:R`Se $Y=3X+2$, la varianza di $Y$ è:`,o:[R`uguale a quella di $X$`,R`3 volte quella di $X$`,R`9 volte quella di $X$`,R`9 volte quella di $X$, più 2`],a:2,s:R`$\sigma_Y^2=b^2\sigma_X^2=9\sigma_X^2$; la costante non conta.`},
+{q:R`Vuoi sapere se è più variabile il peso (kg) o l'altezza (cm) di un gruppo di bambini. Usi:`,o:[R`le varianze`,R`gli scarti quadratici medi`,R`i coefficienti di variazione`,R`i campi di variazione`],a:2,s:R`Unità diverse: serve un numero puro. Nella dispensa il peso ha CV 20% e l'altezza 5%.`},
+{q:R`$Q_1=22{,}88$ e $Q_3=27{,}75$. Differenza interquartile?`,n:4.87,t:.02,s:R`$27{,}75-22{,}88=4{,}87$.`},
+{q:R`Un dato ha $z=-3{,}4$. Come lo giudichi?`,o:[R`del tutto normale`,R`leggermente sotto la media`,R`quasi certamente anomalo`,R`impossibile`],a:2,s:R`Oltre 3 deviazioni standard dalla media.`},
+{q:R`23 famiglie: $\sum x_i^2n_i=110$, media 1,913. Varianza?`,n:1.12,t:.02,s:R`$110/23-1{,}913^2=4{,}783-3{,}660=1{,}12$.`}],
+c:[[R`Perché nella varianza si elevano gli scarti al quadrato?`,R`Perché la somma degli scarti dalla media è sempre zero: il quadrato elimina il segno.`],[R`Formula semplificata della varianza, a parole`,R`Media dei quadrati meno quadrato della media.`],[R`Differenza tra $\sigma^2$ e $s^2$`,R`$\sigma^2$ divide per $n$; $s^2$ per $n-1$ (versione campionaria).`],[R`Varianza di $Y=a+bX$`,R`$b^2\sigma_X^2$: la costante $a$ non conta.`],[R`Quando si usa il coefficiente di variazione?`,R`Per confrontare la variabilità di fenomeni con unità o medie diverse. È un numero puro.`],[R`Regola empirica della campana`,R`68% entro $\pm1\sigma$, 95% entro $\pm2\sigma$, 99,7% entro $\pm3\sigma$.`],[R`I cinque numeri del box-plot`,R`Minimo, $Q_1$, mediana, $Q_3$, massimo.`],[R`Cosa misura la differenza interquartile?`,R`L'ampiezza del 50% centrale dei dati; è robusta agli anomali.`]]},
+
+{id:4,t:R`Distribuzioni doppie e connessione`,l:R`Lezioni 14–16`,y:R`Due caratteri insieme: tabelle doppie, indipendenza, chi-quadrato.`,
+s:R`<p>Quando si osservano due caratteri sulle stesse unità si costruisce una <b>tabella a doppia entrata</b>: le celle contengono le frequenze congiunte $n_{ij}$, i margini le distribuzioni di ciascun carattere da solo. Le <b>distribuzioni condizionate</b> rispondono alla domanda «come si distribuisce Y tra chi ha X = x?» e si ottengono dividendo una riga (o una colonna) per il suo totale.</p><p>Due caratteri sono <b>indipendenti</b> se tutte le condizionate sono uguali tra loro e alla marginale: sapere X non dice nulla su Y. In quel caso ogni cella varrebbe $n^*_{ij}=n_{i.}n_{.j}/n$. Il <b>chi-quadrato</b> misura quanto le frequenze osservate si scostano da quelle teoriche; l'indice <b>V di Cramér</b> lo riporta tra 0 (indipendenza) e 1 (massima connessione).</p><p>Se uno dei due caratteri è quantitativo, la dipendenza si legge anche dalle <b>medie condizionate</b>: se cambiano al variare dell'altro carattere c'è dipendenza in media.</p>`,
+k:[R`$n_{ij}$ congiunte; $n_{i.}$ marginali di riga; $n_{.j}$ marginali di colonna; $n$ totale.`,R`Condizionata di Y dato $X=x_i$: riga $i$ divisa per $n_{i.}$. Condizionata di X dato $Y=y_j$: colonna $j$ divisa per $n_{.j}$.`,R`L'indipendenza è simmetrica: se Y non dipende da X, nemmeno X dipende da Y.`,R`Dipendenza perfetta unilaterale: una sola cella non nulla per riga. Bilaterale solo in tabelle quadrate.`,R`Contingenze $c_{ij}=n_{ij}-n^*_{ij}$: sommano a zero per riga e per colonna.`,R`Il $\chi^2$ non ha un massimo fisso (cresce con $n$): per confrontare tabelle serve V.`,R`Tre casi: qualitativo–qualitativo → connessione; qualitativo–quantitativo → medie condizionate; quantitativo–quantitativo → covarianza e correlazione.`,R`Legame statistico ≠ legame logico: dipendenza causa-effetto, interdipendenza o associazione spuria.`],
+f:[[R`Frequenza relativa congiunta`,R`f_{ij}=\frac{n_{ij}}{n}`,''],[R`Distribuzione condizionata`,R`f(y_j\,|\,x_i)=\frac{n_{ij}}{n_{i.}}`,''],[R`Frequenze teoriche di indipendenza`,R`n^*_{ij}=\frac{n_{i.}\,n_{.j}}{n}`,''],[R`Chi-quadrato`,R`\chi^2=\sum_i\sum_j\frac{(n_{ij}-n^*_{ij})^2}{n^*_{ij}}`,''],[R`Massimo del chi-quadrato`,R`\chi^2_{max}=n\cdot\min(h-1,\,k-1)`,R`$h$ righe, $k$ colonne.`],[R`V di Cramér`,R`V=\sqrt{\frac{\chi^2}{n\cdot\min(h-1,\,k-1)}}\qquad0\le V\le1`,'']],
+e:{t:R`voti di Matematica e Statistica`,q:R`100 studenti, voto in Matematica (righe 18–22, 23–26, 27–30) e in Statistica (colonne, stesse classi): 20, 3, 2 / 2, 27, 6 / 4, 6, 30. Misura la connessione.`,p:[R`Marginali: righe 25, 35, 40; colonne 26, 36, 38; $n=100$.`,R`Teoriche: $n^*_{11}=25\cdot26/100=6{,}5$, e così via: 6,5 9 9,5 / 9,1 12,6 13,3 / 10,4 14,4 15,2.`,R`$\chi^2=\frac{(20-6{,}5)^2}{6{,}5}+\dots=87{,}21$.`,R`$\chi^2_{max}=100\cdot\min(2,2)=200$; $V=\sqrt{87{,}21/200}=0{,}66$: connessione medio-alta.`,R`Controprova con le medie: la media in Matematica di chi ha 18–22 in Statistica è 21,65; con 27–30 è 27,42. Medie diverse, quindi dipendenza in media.`]},
+w:[R`Per la condizionata dividere per il totale sbagliato (per $n$ invece che per il marginale).`,R`Leggere un $\chi^2$ grande come «forte» senza normalizzarlo: dipende da $n$.`,R`Pensare che la dipendenza perfetta sia sempre reciproca.`,R`Concludere un nesso causa-effetto da una tabella: la statistica misura il legame, non la causa.`],
+x:[R`Lezione 16: la formula di V è stampata senza radice quadrata, ma gli esercizi la applicano (0,436 → 0,66 e 0,0602 → 0,245). La versione corretta è con la radice.`],
+q:[{q:R`$n_{i.}=80$, $n_{.j}=100$, $n=200$. Frequenza teorica di indipendenza $n^*_{ij}$?`,n:40,t:0,s:R`$80\cdot100/200=40$.`},
+{q:R`Un $\chi^2$ uguale a zero significa:`,o:[R`dipendenza perfetta`,R`indipendenza perfetta`,R`tabella sbagliata`,R`correlazione negativa`],a:1,s:R`Le frequenze osservate coincidono con quelle teoriche di indipendenza.`},
+{q:R`300 laureati: 130 donne, di cui 65 in Statistica. Che percentuale delle donne è laureata in Statistica?`,n:50,t:0,s:R`Condizionata alla colonna «donne»: $65/130=50\%$ (contro il 33% del totale).`},
+{q:R`$\chi^2=9{,}029$, $n=75$, tabella 3×3. Quanto vale V?`,n:.245,t:.005,s:R`$\sqrt{9{,}029/(75\cdot2)}=\sqrt{0{,}0602}=0{,}245$: dipendenza debole.`},
+{q:R`Bevande preferite: uomini A 40, B 28, C 12; donne A 60, B 42, C 18. I due caratteri sono:`,o:[R`perfettamente indipendenti`,R`perfettamente dipendenti`,R`debolmente dipendenti`,R`non si può dire`],a:0,s:R`In entrambi i gruppi le percentuali sono 50%, 35%, 15%: condizionate identiche.`},
+{q:R`Una tabella ha in ogni riga una sola cella diversa da zero. Allora:`,o:[R`X e Y sono indipendenti`,R`Y dipende perfettamente da X`,R`X dipende perfettamente da Y`,R`$\chi^2=0$`],a:1,s:R`Conoscendo X si conosce Y. Il viceversa vale solo se anche ogni colonna ha una sola cella non nulla.`},
+{q:R`Le medie di un carattere quantitativo, calcolate per ciascuna modalità dell'altro carattere, sono molto diverse. Questo indica:`,o:[R`indipendenza`,R`dipendenza in media`,R`correlazione spuria`,R`un errore di calcolo`],a:1,s:R`In caso di indipendenza le medie condizionate sarebbero tutte uguali.`}],
+c:[[R`Frequenze marginali`,R`I totali di riga ($n_{i.}$) e di colonna ($n_{.j}$): la distribuzione di ciascun carattere da solo.`],[R`Come si calcola una distribuzione condizionata?`,R`Si divide la riga (o colonna) per il suo totale marginale.`],[R`Indipendenza distributiva`,R`Tutte le distribuzioni condizionate relative sono uguali tra loro e alla marginale.`],[R`Frequenza teorica di indipendenza`,R`$n^*_{ij}=n_{i.}\,n_{.j}/n$.`],[R`Perché serve V oltre al $\chi^2$?`,R`$\chi^2$ cresce con $n$ e non ha un massimo fisso; V lo normalizza tra 0 e 1.`],[R`Dipendenza perfetta unilaterale`,R`A ogni modalità di X corrisponde una sola modalità di Y. Non implica il viceversa.`],[R`Dipendenza in media`,R`Le medie condizionate del carattere quantitativo cambiano al variare dell'altro.`]]},
+
+{id:5,t:R`Covarianza e correlazione`,l:R`Lezioni 17–18`,y:R`Due caratteri quantitativi: direzione e intensità del legame lineare.`,
+s:R`<p>Con due caratteri quantitativi si parte dal <b>diagramma di dispersione</b>: ogni unità è un punto $(x_i,y_i)$. Le rette per il baricentro $(\bar x,\bar y)$ dividono il piano in quattro quadranti: se i punti stanno soprattutto nel primo e nel terzo c'è <b>concordanza</b> (valori alti con alti, bassi con bassi), se stanno nel secondo e nel quarto c'è <b>discordanza</b>.</p><p>La <b>covarianza</b> traduce l'idea in un numero: è la media dei prodotti degli scarti. Il segno dà la direzione, ma la grandezza dipende dalle unità di misura. Dividendo per i due scarti quadratici medi si ottiene il <b>coefficiente di correlazione</b> $r$, un numero puro tra −1 e 1 che misura l'intensità del legame <i>lineare</i>.</p><p>Attenzione: $r=0$ esclude solo il legame lineare, e una correlazione alta non prova una causa: può dipendere da una terza variabile.</p>`,
+k:[R`Prodotto degli scarti positivo nei quadranti I e III, negativo nei II e IV.`,R`Cov &gt; 0 concordanza; Cov &lt; 0 discordanza; Cov = 0 nessun legame lineare.`,R`La covarianza non è un indice relativo: cambia se cambi unità di misura.`,R`$r$ è la media dei prodotti dei valori standardizzati; $|r|=1$ vuol dire punti tutti su una retta.`,R`$|r|$ non cambia con trasformazioni lineari; il segno si inverte se si moltiplica per un numero negativo.`,R`Due nuvole con stesso baricentro e stessi $\sigma$ possono avere $r$ opposti (es. −0,55 e 0,60).`,R`Correlazione spuria: birre e condizionatori venduti salgono insieme perché dipendono dalla temperatura.`,R`$r$ è sensibile ai valori anomali.`],
+f:[[R`Covarianza`,R`\text{Cov}(X,Y)=\frac{1}{n}\sum(x_i-\bar x)(y_i-\bar y)`,''],[R`Covarianza, formula semplificata`,R`\text{Cov}(X,Y)=\frac{\sum x_iy_i}{n}-\bar x\,\bar y`,''],[R`Coefficiente di correlazione`,R`r=\frac{\text{Cov}(X,Y)}{\sigma_X\,\sigma_Y},\qquad-1\le r\le1`,''],[R`Caso particolare`,R`\text{Cov}(X,X)=\sigma_X^2`,'']],
+e:{t:R`fertilizzante e raccolto`,q:R`Fertilizzante X: 12, 10, 8, 9, 5, 2; raccolto Y: 7, 6, 4, 4, 3, 2. Calcola $r$.`,p:[R`Somme: $\sum x=46$, $\sum y=26$, $\sum x^2=418$, $\sum y^2=130$, $\sum xy=231$, $n=6$.`,R`Medie: $\bar x=7{,}667$, $\bar y=4{,}333$.`,R`$\text{Cov}=231/6-7{,}667\cdot4{,}333=38{,}5-33{,}22=5{,}28$.`,R`$\sigma_X=\sqrt{418/6-7{,}667^2}=3{,}30$; $\sigma_Y=\sqrt{130/6-4{,}333^2}=1{,}70$.`,R`$r=5{,}28/(3{,}30\cdot1{,}70)=0{,}941$: concordanza quasi perfetta.`]},
+w:[R`Leggere la grandezza della covarianza come intensità del legame.`,R`Concludere «indipendenti» da $r=0$: può esserci un legame curvo (a U).`,R`Confondere correlazione e causa.`,R`Dimenticare che un solo outlier può alzare o abbassare molto $r$.`],
+q:[{q:R`7 unità con $\sum x=32$, $\sum y=93$, $\sum xy=467$. Covarianza?`,n:5.98,t:.02,s:R`$467/7-(32/7)(93/7)=66{,}71-60{,}73=5{,}98$.`},
+{q:R`Cov $=-9{,}8$, $\sigma_X=4{,}05$, $\sigma_Y=2{,}61$. Quanto vale $r$?`,n:-.928,t:.01,s:R`$-9{,}8/(4{,}05\cdot2{,}61)=-0{,}93$: forte discordanza (più pioggia, meno smog).`},
+{q:R`$r=0$ significa:`,o:[R`che X e Y sono indipendenti`,R`che non c'è legame lineare`,R`che la covarianza è negativa`,R`che i dati sono sbagliati`],a:1,s:R`Può restare un legame non lineare.`},
+{q:R`Esprimi Y in centesimi invece che in euro. Il coefficiente $r$:`,o:[R`si moltiplica per 100`,R`resta uguale`,R`cambia segno`,R`si divide per 100`],a:1,s:R`$r$ è un numero puro: le trasformazioni lineari con $b>0$ non lo cambiano. La covarianza invece si moltiplica per 100.`},
+{q:R`I punti stanno quasi tutti nel II e IV quadrante rispetto al baricentro. La covarianza è:`,o:[R`positiva`,R`negativa`,R`nulla`,R`non calcolabile`],a:1,s:R`Lì i prodotti degli scarti sono negativi.`},
+{q:R`Vendite di gelati e annegamenti sono fortemente correlati. È un caso di:`,o:[R`causa-effetto`,R`correlazione spuria`,R`dipendenza perfetta`,R`indipendenza`],a:1,s:R`Entrambi dipendono da una terza variabile: la stagione calda.`},
+{q:R`Se $\sigma_X=3$, quanto vale $\text{Cov}(X,X)$?`,n:9,t:0,s:R`La covarianza di una variabile con se stessa è la varianza: $3^2=9$.`}],
+c:[[R`Segno dei prodotti degli scarti nei quadranti`,R`Positivo nel I e III quadrante, negativo nel II e IV.`],[R`Formula semplificata della covarianza`,R`$\text{Cov}=\frac{\sum x_iy_i}{n}-\bar x\bar y$.`],[R`Perché la covarianza non misura l'intensità?`,R`Dipende dalle unità di misura e non ha un massimo fisso.`],[R`Valori e significato di $r$`,R`Tra −1 e 1: il segno dà la direzione, il valore assoluto l'intensità del legame lineare.`],[R`$r=0$ vuol dire indipendenza?`,R`No, solo assenza di legame lineare.`],[R`Correlazione spuria`,R`Legame statistico senza legame logico, dovuto a una terza variabile.`],[R`Effetto di una trasformazione lineare su $r$`,R`$|r|$ non cambia; il segno si inverte se si moltiplica per un negativo.`]]},
+
+{id:6,t:R`Probabilità e variabili casuali`,l:R`Lezioni 19–22`,y:R`Dalle frequenze osservate alle probabilità teoriche: eventi, condizionata, binomiale.`,
+s:R`<p>La probabilità è una «frequenza relativa teorica». Si parte da un <b>esperimento casuale</b>, dal suo <b>spazio campionario</b> S (tutti gli esiti possibili) e dagli <b>eventi</b>, sottoinsiemi di S. Le definizioni classica, frequentista e soggettiva hanno tutte dei limiti; quella <b>assiomatica</b> di Kolmogorov fissa solo le regole: probabilità non negative, $P(S)=1$, additività per eventi incompatibili.</p><p>La <b>probabilità condizionata</b> aggiorna la probabilità di A sapendo che B è avvenuto. Se l'informazione su B non cambia nulla, A e B sono <b>indipendenti</b>, come nelle tabelle doppie.</p><p>Una <b>variabile casuale</b> assegna un numero a ogni esito: al posto delle frequenze ci sono probabilità, e valore atteso e varianza si calcolano come per le distribuzioni di frequenza. La <b>binomiale</b> conta i successi in $n$ prove indipendenti con la stessa probabilità $p$.</p>`,
+k:[R`Unione $A\cup B$ («A o B»), intersezione $A\cap B$ («A e B»), complementare $\bar A$.`,R`Incompatibili: $A\cap B=\emptyset$. Incompatibili ≠ indipendenti: due eventi incompatibili con probabilità positiva sono dipendenti.`,R`Indipendenza: $P(A|B)=P(A)$, equivalente a $P(A\cap B)=P(A)P(B)$.`,R`v.c. discrete (conteggi) e continue (misure). Per le continue $P(X=x)=0$ e le probabilità sono aree sotto la densità.`,R`Funzione di ripartizione $F(x)=P(X\le x)$: non decrescente, da 0 a 1, a gradini per le discrete.`,R`Valore atteso = risultato medio in una lunga serie di prove; un gioco è equo se $E=0$.`,R`Binomiale: prove indipendenti, due esiti, $p$ costante (es. estrazioni con reinserimento).`],
+f:[[R`Complementare`,R`P(\bar A)=1-P(A)`,''],[R`Unione`,R`P(A\cup B)=P(A)+P(B)-P(A\cap B)`,''],[R`Probabilità condizionata`,R`P(A|B)=\frac{P(A\cap B)}{P(B)}`,''],[R`Regola del prodotto`,R`P(A\cap B)=P(A|B)\,P(B)`,''],[R`Indipendenza`,R`P(A\cap B)=P(A)\,P(B)`,''],[R`Valore atteso`,R`E(X)=\sum x_i\,p(x_i)`,''],[R`Varianza di una v.c.`,R`Var(X)=\sum(x_i-\mu)^2p(x_i)=E(X^2)-\mu^2`,''],[R`Linearità`,R`E(aX+b)=aE(X)+b,\qquad Var(aX+b)=a^2Var(X)`,''],[R`Coefficiente binomiale`,R`\binom{n}{k}=\frac{n!}{k!\,(n-k)!}`,''],[R`Binomiale`,R`P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}`,''],[R`Media e varianza della binomiale`,R`\mu=np,\qquad\sigma^2=np(1-p)`,'']],
+e:{t:R`TV HD e lettore DVD`,q:R`300 famiglie: 80 hanno la TV HD, 108 il lettore DVD, 38 entrambi. Calcola $P(HD)$, $P(HD\cup DVD)$, $P(DVD|HD)$ e verifica l'indipendenza.`,p:[R`$P(HD)=80/300=0{,}267$; $P(DVD)=108/300=0{,}36$; $P(HD\cap DVD)=38/300=0{,}127$.`,R`$P(HD\cup DVD)=(80+108-38)/300=0{,}5$.`,R`$P(DVD|HD)=38/80=0{,}475$.`,R`$0{,}475\ne0{,}36$: avere la TV HD aumenta la probabilità di avere il DVD, quindi gli eventi sono dipendenti.`]},
+w:[R`Sommare le probabilità di eventi non incompatibili senza togliere l'intersezione.`,R`Confondere $P(A|B)$ con $P(B|A)$.`,R`Usare la binomiale con estrazioni senza reinserimento da una popolazione piccola.`,R`Scambiare $p$ e $1-p$: chiarisci sempre cosa è il «successo».`],
+x:[R`Lezione 22 (pasta): la dispensa risponde $P(X=4)=0{,}00098$, che è invece $P(X=0)$. Con $n=5$ e $p=0{,}75$: $P(X=4)=5\cdot0{,}75^4\cdot0{,}25=0{,}3955$.`,R`Lezione 22 (esame): la probabilità che tutti e 4 superino l'esame con $p=0{,}8$ è $0{,}8^4=0{,}4096$, non 0,0256.`],
+q:[{q:R`300 famiglie: 80 con TV HD, 108 con DVD, 38 con entrambi. $P(HD\cup DVD)$?`,n:.5,t:.001,s:R`$(80+108-38)/300=0{,}5$.`},
+{q:R`$n=5$, $p=0{,}75$. Quanto vale $P(X=4)$?`,n:.3955,t:.001,s:R`$\binom54\,0{,}75^4\,0{,}25=5\cdot0{,}3164\cdot0{,}25=0{,}3955$.`},
+{q:R`Valore atteso del lancio di un dado?`,n:3.5,t:0,s:R`$(1+2+3+4+5+6)/6=3{,}5$.`},
+{q:R`Quanto vale $\binom83$?`,n:56,t:0,s:R`$8!/(3!\,5!)=56$.`},
+{q:R`Il 40% degli automobilisti non usa la cintura. Su 6, numero atteso di chi non la usa?`,n:2.4,t:0,s:R`$np=6\cdot0{,}4=2{,}4$.`},
+{q:R`Ogni studente supera l'esame con probabilità 0,8, in modo indipendente. Probabilità che tutti e 4 lo superino?`,n:.4096,t:.001,s:R`$0{,}8^4=0{,}4096$.`},
+{q:R`Due eventi incompatibili, entrambi con probabilità positiva, sono:`,o:[R`sempre indipendenti`,R`sempre dipendenti`,R`a volte indipendenti`,R`complementari`],a:1,s:R`$P(A\cap B)=0\ne P(A)P(B)$.`},
+{q:R`Raddoppi la puntata finché vinci: guadagni 1000 con probabilità 7/8, perdi 7000 con probabilità 1/8. Il gioco è:`,o:[R`favorevole`,R`sfavorevole`,R`equo`,R`non valutabile`],a:2,s:R`$E=1000\cdot\frac78-7000\cdot\frac18=875-875=0$.`},
+{q:R`Quiz di 4 domande, 3 risposte ciascuna, risposte a caso. $P(X=1)$?`,n:.395,t:.002,s:R`$4\cdot\frac13\cdot\left(\frac23\right)^3=\frac{32}{81}=0{,}395$.`}],
+c:[[R`Gli assiomi di Kolmogorov`,R`$P(A)\ge0$; $P(S)=1$; per eventi incompatibili la probabilità dell'unione è la somma.`],[R`Probabilità dell'unione`,R`$P(A\cup B)=P(A)+P(B)-P(A\cap B)$.`],[R`Probabilità condizionata`,R`$P(A|B)=P(A\cap B)/P(B)$, con $P(B)>0$.`],[R`Incompatibili e indipendenti sono la stessa cosa?`,R`No. Se sono incompatibili con probabilità positiva sono dipendenti: sapere B esclude A.`],[R`Valore atteso`,R`$E(X)=\sum x_ip(x_i)$: il risultato medio in una lunga serie di prove.`],[R`Condizioni della binomiale`,R`$n$ prove indipendenti, due soli esiti, $p$ costante.`],[R`Media e varianza della binomiale`,R`$\mu=np$, $\sigma^2=np(1-p)$.`],[R`Perché per una v.c. continua $P(X=x)=0$?`,R`La probabilità è un'area, e su un punto l'area è nulla: $<$ e $\le$ si equivalgono.`]]},
+
+{id:7,t:R`La normale`,l:R`Lezioni 23–25`,y:R`La variabile continua più importante: tavole, standardizzazione, approssimazioni.`,
+s:R`<p>Se si restringono sempre di più le classi di un istogramma, i rettangoli diventano una curva: la <b>funzione di densità</b>. L'area sotto la curva tra $a$ e $b$ è la probabilità che la variabile cada in quell'intervallo. La densità più importante è la <b>normale</b>: una campana simmetrica individuata da media $\mu$ e scarto quadratico medio $\sigma$.</p><p>Poiché esistono infinite normali, si lavora sempre con la <b>normale standardizzata</b> $Z$ (media 0, sqm 1): ogni problema si riporta a $Z$ con $z=(x-\mu)/\sigma$ e si legge la tavola. Al contrario, data una probabilità si trova $z$ e si torna a $x=\mu+z\sigma$.</p><p>La normale conta per tre motivi: descrive bene molti fenomeni, approssima altre distribuzioni (come la binomiale con $n$ grande) ed è la base dell'inferenza.</p>`,
+k:[R`Simmetrica attorno a $\mu$; media = mediana = moda; flessi in $\mu\pm\sigma$; area totale 1.`,R`$\mu$ sposta la curva; $\sigma$ più grande la rende più bassa e larga.`,R`Ci sono due tipi di tavola: $\Phi(z)=P(Z\lt z)$ oppure $P(0\lt Z\lt z)$. Controlla sempre quale stai usando.`,R`Simmetria: $\Phi(-z)=1-\Phi(z)$; $P(Z>z)=1-\Phi(z)$.`,R`Binomiale ≈ normale se $np\ge5$ e $n(1-p)\ge5$, con media $np$ e sqm $\sqrt{np(1-p)}$; correzione di continuità ±0,5.`,R`Valori da ricordare: $\Phi(1)=0{,}8413$, $\Phi(1{,}645)=0{,}95$, $\Phi(1{,}96)=0{,}975$, $\Phi(2)=0{,}9772$, $\Phi(2{,}576)=0{,}995$.`],
+f:[[R`Densità normale`,R`f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}`,''],[R`Standardizzazione`,R`Z=\frac{X-\mu}{\sigma}\sim N(0,1)`,''],[R`Probabilità di un intervallo`,R`P(a<X<b)=\Phi\!\left(\tfrac{b-\mu}{\sigma}\right)-\Phi\!\left(\tfrac{a-\mu}{\sigma}\right)`,''],[R`Simmetria`,R`\Phi(-z)=1-\Phi(z),\qquad P(-z\lt Z\lt z)=2\Phi(z)-1`,''],[R`Uso inverso`,R`x=\mu+z\,\sigma`,''],[R`Approssimazione della binomiale`,R`X\approx N\!\left(np,\ \sqrt{np(1-p)}\right)`,R`Con la correzione di continuità: $P(a\le X\le b)\approx P(a-0{,}5\lt Y\lt b+0{,}5)$.`]],
+e:{t:R`voti distribuiti normalmente`,q:R`I voti sono normali con media 24 e <b>varianza</b> 4. Probabilità di un voto tra 23 e 26? E sopra 28?`,p:[R`Attenzione: varianza 4 → $\sigma=2$.`,R`$z_1=(23-24)/2=-0{,}5$; $z_2=(26-24)/2=1$.`,R`$P(-0{,}5\lt Z<1)=\Phi(1)-\Phi(-0{,}5)=0{,}8413-0{,}3085=0{,}5328$.`,R`$P(X>28)=P(Z>2)=1-0{,}9772=0{,}0228$.`]},
+w:[R`Usare la varianza al posto dello sqm nella standardizzazione.`,R`Leggere una tavola $P(0\lt Z\lt z)$ come se fosse $\Phi(z)$.`,R`Dimenticare la simmetria per i $z$ negativi.`,R`Approssimare una binomiale con la normale quando $np<5$.`],
+x:[R`Lezione 25 (dischetti): il testo cita 17,40, ma il calcolo usa 17,30. Con 17,30 il risultato 0,93719 è corretto.`],
+q:[{q:R`I tempi di download sono $N(7,2)$. $P(X>9)$?`,n:.1587,t:.001,s:R`$z=(9-7)/2=1$; $1-0{,}8413=0{,}1587$.`},
+{q:R`$\mu=18$, $\sigma=0{,}4$. $P(X<17{,}4)$?`,n:.0668,t:.001,s:R`$z=-1{,}5$; $\Phi(-1{,}5)=1-0{,}9332=0{,}0668$.`},
+{q:R`Terzo quartile di $X\sim N(2,1)$?`,n:2.67,t:.01,s:R`$\Phi(z)=0{,}75$ per $z\approx0{,}67$; $x=2+0{,}67\cdot1=2{,}67$.`},
+{q:R`500 lanci di una moneta: sqm del numero di teste?`,n:11.18,t:.01,s:R`$\sqrt{500\cdot0{,}5\cdot0{,}5}=\sqrt{125}=11{,}18$.`},
+{q:R`$P(-1{,}96\lt Z<1{,}96)$?`,n:.95,t:.001,s:R`$2\cdot0{,}975-1=0{,}95$.`},
+{q:R`$P(Z<-1)$?`,n:.1587,t:.001,s:R`$1-\Phi(1)=1-0{,}8413$.`},
+{q:R`Se $\sigma$ aumenta e $\mu$ resta fissa, la curva normale:`,o:[R`si sposta a destra`,R`diventa più alta e stretta`,R`diventa più bassa e larga`,R`resta identica`],a:2,s:R`L'area resta 1, quindi più dispersione significa campana più piatta.`},
+{q:R`$X$ ha media 50 e varianza 9. Per standardizzare dividi lo scarto per:`,o:[R`9`,R`3`,R`81`,R`50`],a:1,s:R`Si divide per $\sigma=\sqrt9=3$.`}],
+c:[[R`Proprietà della normale`,R`Simmetrica su $\mu$; media = mediana = moda; flessi in $\mu\pm\sigma$; area totale 1.`],[R`Come si standardizza?`,R`$z=(x-\mu)/\sigma$, con $\sigma$ e non la varianza.`],[R`$\Phi(-z)$ in funzione di $\Phi(z)$`,R`$\Phi(-z)=1-\Phi(z)$.`],[R`$z$ del 95% centrale`,R`1,96.`],[R`Uso inverso della tavola`,R`Dalla probabilità si legge $z$, poi $x=\mu+z\sigma$.`],[R`Quando la binomiale diventa normale?`,R`Con $np\ge5$ e $n(1-p)\ge5$: $N(np,\sqrt{np(1-p)})$ con correzione ±0,5.`],[R`Effetto di $\sigma$ sulla forma`,R`$\sigma$ più grande: campana più bassa e larga. $\mu$ diversa: stessa forma, traslata.`]]},
+
+{id:8,t:R`Regressione`,l:R`Lezioni 26, 31–33`,y:R`Dal legame al modello: la retta dei minimi quadrati, i residui, la multipla.`,
+s:R`<p>La regressione passa dal «quanto sono legate» al «come»: si cerca una retta $Y=\beta_0+\beta_1X$ che descriva come la variabile dipendente varia in media al variare dell'esplicativa. Il metodo dei <b>minimi quadrati</b> (OLS) sceglie la retta che rende minima la somma dei quadrati dei residui; la retta passa sempre per il baricentro.</p><p>Il coefficiente $\beta_1$ dice di quanto cambia $Y$ per un aumento unitario di $X$; l'indice $R^2$ dice quale quota della variabilità di $Y$ la retta spiega. Prima di fidarsi del modello si controllano i <b>residui</b>: devono formare una nuvola casuale attorno a zero, con varianza costante e forma normale.</p><p>Con più esplicative si passa alla <b>regressione multipla</b>: ogni coefficiente si legge «a parità delle altre variabili». Il test $t$ valuta ogni coefficiente, il test $F$ il modello nel suo complesso, e la <b>multicollinearità</b> segnala esplicative troppo correlate tra loro.</p>`,
+k:[R`$\beta_1$ ha lo stesso segno di $r$ e della covarianza.`,R`Regole del corso: $|r|>0{,}5$ legame lineare rilevante; $R^2>0{,}5$ buona capacità esplicativa.`,R`Nella regressione semplice $R^2=r^2$.`,R`Residuo $e_i=y_i-\hat y_i$: positivo se il punto sta sopra la retta.`,R`Ipotesi sugli errori: media nulla, varianza costante (omoschedasticità), incorrelazione, normalità.`,R`Residui a imbuto = eteroschedasticità; a curva = relazione non lineare; a onde = autocorrelazione; a gruppi = cambiamento strutturale.`,R`Trasformazioni: $\log Y$ su $X$ per crescite esponenziali; $\log Y$ su $\log X$ per un'elasticità costante ($\beta$ = elasticità).`,R`$R^2$ corretto penalizza i regressori inutili: serve a confrontare modelli con $k$ diversi.`,R`Multicollinearità: stime ancora corrette ma instabili, errori standard gonfiati, coefficienti non significativi con $R^2$ alto. Si misura con VIF (alto se &gt; 5) e tolleranza. Rimedi: togliere o trasformare un regressore, aumentare $n$.`],
+f:[[R`Modello`,R`Y=\beta_0+\beta_1X+\varepsilon`,''],[R`Coefficiente angolare`,R`\beta_1=\frac{\text{Cov}(X,Y)}{\sigma_X^2}=r\,\frac{\sigma_Y}{\sigma_X}`,''],[R`Intercetta`,R`\beta_0=\bar y-\beta_1\bar x`,''],[R`Residuo`,R`e_i=y_i-\hat y_i`,''],[R`Indice di determinazione`,R`R^2=\frac{Dev_{reg}}{Dev_{tot}}=1-\frac{Dev_{res}}{Dev_{tot}}`,R`Nella semplice $R^2=r^2$.`],[R`R² corretto`,R`\bar R^2=1-\frac{Dev_{res}/(n-k-1)}{Dev_{tot}/(n-1)}`,''],[R`Test t su un coefficiente`,R`t=\frac{\hat\beta_j}{s_{\hat\beta_j}}`,R`$H_0:\beta_j=0$; si rifiuta se $|t|>t_{\alpha/2}$.`],[R`Test F sul modello`,R`F=\frac{Dev_{reg}/k}{Dev_{res}/(n-k-1)}`,R`$H_0$: tutti i $\beta_j$ (esclusa l'intercetta) sono nulli.`],[R`VIF e tolleranza`,R`VIF_k=\frac{1}{1-R_k^2},\qquad Toll_k=1-R_k^2`,'']],
+e:{t:R`prezzo e consumo di gas`,q:R`Prezzo X (€) e consumo Y di 7 famiglie: X = 30, 31, 37, 42, 43, 45, 50; Y = 134, 112, 136, 109, 105, 87, 56. Stima la retta.`,p:[R`$\bar x=278/7=39{,}71$; $\bar y=739/7=105{,}57$.`,R`$\text{Cov}=28332/7-39{,}71\cdot105{,}57=-145{,}3$; $\sigma_X^2=11368/7-39{,}71^2=46{,}8$.`,R`$\beta_1=-145{,}3/46{,}8=-3{,}1$; $\beta_0=105{,}57+3{,}1\cdot39{,}71=228{,}7$.`,R`Retta: $\hat y=228{,}7-3{,}1x$. Ogni euro in più di prezzo riduce il consumo di circa 3,1 unità.`,R`$r=-0{,}829$, $R^2=0{,}688$: la retta spiega circa il 69% della variabilità. Previsione per $x=40$: $228{,}7-124=104{,}7$.`]},
+w:[R`Invertire X e Y: la retta di Y su X non è l'inversa di quella di X su Y.`,R`Estrapolare molto fuori dal campo dei dati osservati.`,R`Fermarsi a $R^2$ senza guardare i residui.`,R`Leggere un coefficiente della multipla senza «a parità delle altre variabili».`,R`$R^2$ alto con coefficienti non significativi: sospetta multicollinearità.`],
+x:[R`Lezione 33: l'output «Statistica della regressione» con $R^2$ 0,940 e 21 osservazioni appartiene all'esempio dei gelati, non alla pubblicità. Per la pubblicità $R^2=8.198.555{,}66/10.031.170{,}36=0{,}817$.`],
+q:[{q:R`Cov $=-145{,}3$, $\sigma_X^2=46{,}8$. Quanto vale $\beta_1$?`,n:-3.1,t:.01,s:R`$-145{,}3/46{,}8=-3{,}10$.`},
+{q:R`Regressione semplice con $r=-0{,}829$. Quanto vale $R^2$?`,n:.687,t:.003,s:R`$(-0{,}829)^2=0{,}687$.`},
+{q:R`Regredendo $X_k$ sulle altre esplicative ottieni $R_k^2=0{,}8$. VIF?`,n:5,t:.01,s:R`$1/(1-0{,}8)=5$: al limite della multicollinearità alta.`},
+{q:R`Pubblicità: $Dev_{reg}=8.198.555{,}66$, $Dev_{tot}=10.031.170{,}36$. $R^2$?`,n:.817,t:.002,s:R`$8.198.555{,}66/10.031.170{,}36=0{,}817$.`},
+{q:R`Con $\hat y=228{,}7-3{,}1x$, previsione per $x=40$?`,n:104.7,t:.05,s:R`$228{,}7-124=104{,}7$.`},
+{q:R`Vendite = 719,49 + 21,15·RadioTV + 26,44·Giornali. Previsione con RadioTV = 40 e Giornali = 30?`,n:2358.69,t:.1,s:R`$719{,}49+846+793{,}2=2358{,}69$.`},
+{q:R`Il grafico dei residui contro $X$ ha la forma di un imbuto. Problema?`,o:[R`non linearità`,R`eteroschedasticità`,R`autocorrelazione`,R`nessuno`],a:1,s:R`La dispersione dei residui cresce con $X$: varianza non costante.`},
+{q:R`Nel test F della regressione multipla l'ipotesi nulla è:`,o:[R`almeno un coefficiente è nullo`,R`tutti i coefficienti delle esplicative sono nulli`,R`l'intercetta è nulla`,R`i residui sono normali`],a:1,s:R`Se la si rifiuta, almeno un'esplicativa contribuisce a spiegare Y.`},
+{q:R`Un coefficiente ha stima 21,15 ed errore standard 5,86. La statistica $t$ vale circa:`,n:3.61,t:.02,s:R`$21{,}15/5{,}86=3{,}61$: molto più di 2, coefficiente significativo.`}],
+c:[[R`Cosa minimizzano i minimi quadrati?`,R`La somma dei quadrati dei residui $\sum(y_i-\hat y_i)^2$.`],[R`Formule di $\beta_1$ e $\beta_0$`,R`$\beta_1=\text{Cov}(X,Y)/\sigma_X^2$; $\beta_0=\bar y-\beta_1\bar x$.`],[R`Significato di $\beta_1$`,R`Variazione media di Y per un aumento unitario di X.`],[R`Significato di $R^2$`,R`Quota della variabilità di Y spiegata dal modello, tra 0 e 1. Nella semplice $R^2=r^2$.`],[R`Le quattro ipotesi sugli errori`,R`Media nulla, varianza costante, incorrelazione, normalità.`],[R`Residui a imbuto`,R`Eteroschedasticità: la varianza degli errori non è costante.`],[R`A cosa serve il test F nella multipla?`,R`Verifica se il modello nel complesso spiega Y ($H_0$: tutti i coefficienti nulli).`],[R`VIF e multicollinearità`,R`$VIF=1/(1-R_k^2)$; sopra 5 la multicollinearità è alta.`]]},
+
+{id:9,t:R`Inferenza`,l:R`Lezioni 28, 30`,y:R`Dal campione alla popolazione: stime, intervalli di confidenza, test.`,
+s:R`<p>Quasi mai si osserva l'intera popolazione: si lavora su un <b>campione</b> e si usa ciò che si vede per dire qualcosa sui <b>parametri</b> ignoti ($\mu$, $\sigma^2$, $\pi$). È l'<b>inferenza</b>. Le tre tecniche del corso sono la stima puntuale, la stima per intervallo e il test d'ipotesi.</p><p>La media campionaria è uno stimatore corretto di $\mu$; per la varianza si usa la versione corretta con $n-1$. La media campionaria cambia da campione a campione: questa variabilità è l'<b>errore standard</b> $\sigma/\sqrt n$, che cala al crescere di $n$. Per il <b>teorema del limite centrale</b>, con $n\ge30$ la media campionaria è circa normale anche se la popolazione non lo è.</p><p>L'<b>intervallo di confidenza</b> è «stima ± margine di errore»; il <b>test</b> confronta il dato campionario con un valore ipotizzato e decide se la differenza è troppo grande per essere dovuta al caso.</p>`,
+k:[R`Parametro (della popolazione, ignoto) e stima (calcolata sul campione).`,R`$\sigma$ nota → normale ($z$); $\sigma$ ignota → si usa $s_c$ e la $t$ di Student con $n-1$ gradi di libertà.`,R`$z_{\alpha/2}$: 1,645 (90%), 1,96 (95%), 2,576 (99%).`,R`Più fiducia → intervallo più largo; più $n$ → intervallo più stretto.`,R`Proporzione: normale se $np\ge5$ e $n(1-p)\ge5$. Se $\pi$ è ignota quando pianifichi $n$, usa $\pi=0{,}5$ (caso peggiore).`,R`Popolazioni finite: fattore di correzione $(1-f)$ con $f=n/N$, trascurabile se $f<0{,}05$.`,R`Test: $H_0$ ipotesi nulla; $\alpha$ = probabilità di rifiutare $H_0$ vera (errore di I tipo). Errore di II tipo: accettare $H_0$ falsa.`,R`Nella regressione: test $t$ su $\beta_1$ ($H_0:\beta_1=0$) e test $F$ sul modello, con l'ipotesi di errori normali.`],
+f:[[R`Stimatori`,R`\hat\mu=\bar x,\qquad s_c^2=\frac{\sum(x_i-\bar x)^2}{n-1}`,''],[R`Errore standard della media`,R`ES(\bar x)=\frac{\sigma}{\sqrt n}`,R`Senza reinserimento da popolazione finita: $\sqrt{(1-f)\,s^2/n}$.`],[R`IC per la media, σ nota`,R`\bar x\pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n}`,''],[R`IC per la media, σ ignota`,R`\bar x\pm t_{n-1,\alpha/2}\,\frac{s_c}{\sqrt n}`,''],[R`IC per una proporzione`,R`p\pm z_{\alpha/2}\sqrt{\frac{p(1-p)}{n}}`,''],[R`Dimensione del campione`,R`n=\frac{z_{\alpha/2}^2\,\sigma^2}{e^2}\qquad n=\frac{z_{\alpha/2}^2\,\pi(1-\pi)}{e^2}`,R`$e$ = errore massimo accettato. Arrotonda per eccesso.`],[R`Test sulla media`,R`Z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\quad\text{rifiuto }H_0\text{ se }|Z|>z_{\alpha/2}`,'']],
+e:{t:R`intervallo e test sulla media (esempio costruito qui)`,q:R`Un campione di 36 confezioni ha peso medio 52 g; $\sigma=6$ g è nota. Costruisci l'IC al 95% e verifica $H_0:\mu=50$ con $\alpha=0{,}05$.`,p:[R`$ES=6/\sqrt{36}=1$.`,R`IC 95%: $52\pm1{,}96\cdot1=(50{,}04;\ 53{,}96)$.`,R`Test: $Z=(52-50)/1=2>1{,}96$: si rifiuta $H_0$.`,R`Coerenza: 50 è fuori dall'intervallo al 95%, quindi il test al 5% rifiuta.`]},
+w:[R`Usare $z$ quando $\sigma$ è ignota e il campione è piccolo: serve la $t$.`,R`Dimenticare la radice di $n$ nell'errore standard.`,R`Dire «$\mu$ sta nell'intervallo con probabilità 95%»: il 95% riguarda la procedura, non il singolo intervallo.`,R`Arrotondare per difetto la dimensione campionaria: si arrotonda sempre per eccesso.`],
+q:[{q:R`$\bar x=50$, $\sigma=6$, $n=36$. Estremo superiore dell'IC al 95%?`,n:51.96,t:.01,s:R`$50+1{,}96\cdot6/6=51{,}96$.`},
+{q:R`Errore massimo 0,03 su una proporzione, al 95%, senza informazioni su $\pi$. Dimensione minima del campione?`,n:1068,t:1,s:R`$1{,}96^2\cdot0{,}25/0{,}03^2=1067{,}1$ → 1068.`},
+{q:R`$p=0{,}3$, $n=400$. Errore standard della proporzione?`,n:.0229,t:.0005,s:R`$\sqrt{0{,}3\cdot0{,}7/400}=0{,}0229$.`},
+{q:R`$\bar x=52$, $\mu_0=50$, $\sigma=6$, $n=36$. Statistica $Z$?`,n:2,t:.001,s:R`$(52-50)/(6/6)=2$.`},
+{q:R`$n=12$, $\sigma$ ignota, popolazione normale. Per l'IC della media usi:`,o:[R`la normale con $s$`,R`la $t$ di Student con 11 gradi di libertà`,R`la $t$ con 12 gradi di libertà`,R`il chi-quadrato`],a:1,s:R`Gradi di libertà $n-1=11$.`},
+{q:R`L'errore di I tipo consiste nel:`,o:[R`rifiutare $H_0$ quando è vera`,R`accettare $H_0$ quando è falsa`,R`sbagliare il calcolo di $Z$`,R`scegliere un campione troppo piccolo`],a:0,s:R`La sua probabilità è il livello di significatività $\alpha$.`},
+{q:R`Il teorema del limite centrale dice che, per $n$ grande:`,o:[R`la popolazione diventa normale`,R`la media campionaria è circa normale`,R`la varianza campionaria è zero`,R`il campione è sempre rappresentativo`],a:1,s:R`Vale qualunque sia la distribuzione della popolazione; in pratica da $n\ge30$.`},
+{q:R`Perché, senza informazioni, si pone $\pi=0{,}5$ nel calcolo di $n$?`,o:[R`perché è il valore più probabile`,R`perché rende massimo $\pi(1-\pi)$`,R`perché semplifica i conti`,R`perché la normale è simmetrica`],a:1,s:R`Si ottiene la dimensione più prudente.`},
+{q:R`Passando da un IC al 95% a uno al 99%, a parità di dati, l'intervallo:`,o:[R`si restringe`,R`si allarga`,R`resta uguale`,R`si sposta`],a:1,s:R`$z$ sale da 1,96 a 2,576.`}],
+c:[[R`Parametro e stima`,R`Il parametro descrive la popolazione ed è ignoto; la stima è calcolata sul campione.`],[R`Errore standard della media`,R`$\sigma/\sqrt n$: quanto varia la media da un campione all'altro.`],[R`Teorema del limite centrale`,R`Con $n$ grande (≥ 30) la media campionaria è circa normale, qualunque sia la popolazione.`],[R`$z$ o $t$?`,R`$z$ se $\sigma$ è nota; $t$ di Student con $n-1$ gradi di libertà se $\sigma$ è stimata con $s_c$.`],[R`Valori di $z_{\alpha/2}$`,R`90%: 1,645; 95%: 1,96; 99%: 2,576.`],[R`Perché $\pi=0{,}5$ quando non si sa nulla?`,R`Rende massimo $\pi(1-\pi)$: la dimensione che ne esce è sicura.`],[R`Errore di I e II tipo`,R`I tipo: rifiutare $H_0$ vera (probabilità $\alpha$). II tipo: accettare $H_0$ falsa.`],[R`Fattore di correzione per popolazioni finite`,R`$(1-f)$ con $f=n/N$; si trascura se $f<0{,}05$ o con reinserimento.`]]},
+
+{id:10,t:R`Serie storiche: trend e stagionalità`,l:R`Lezioni 34–36, 40–41`,y:R`La regressione applicata al tempo: scomporre una serie e prevederla.`,
+s:R`<p>Una <b>serie storica</b> è un fenomeno osservato a intervalli regolari: qui l'ordine dei dati conta, mentre nella regressione no. Il primo passo è sempre il grafico nel tempo, facendo attenzione alla scala, che cambia la percezione.</p><p>L'approccio <b>classico</b> scompone la serie in componenti: <b>trend</b> (andamento di lungo periodo), <b>ciclo</b> (oscillazioni pluriennali di espansione e recessione), <b>stagionalità</b> (movimenti che si ripetono ogni anno) e <b>componente accidentale</b>. Le componenti si combinano in modo additivo o moltiplicativo.</p><p>Il trend si stima spesso con una retta dei minimi quadrati sul tempo $t$; la stagionalità con variabili dummy o con le <b>medie mobili</b> e gli <b>indici di stagionalità</b>. Togliendo la stagionalità si ottiene la serie <b>destagionalizzata</b>; combinando trend e coefficienti stagionali si fanno le <b>previsioni</b>.</p>`,
+k:[R`Ciclo: Kitchin circa 3,5 anni, Juglar 7–11, Kuznets circa 20. Espansione sopra il trend, recessione sotto.`,R`Stagionalità: assente nei dati annuali; effetti a somma zero (additivo) o a media 1 (moltiplicativo).`,R`Media mobile centrata a 12 termini (4 per i trimestri) elimina stagionalità e accidentalità: resta il trend-ciclo. Si perdono valori all'inizio e alla fine.`,R`Rapporti $Y_t/M_t$ (moltiplicativo) o differenze $Y_t-M_t$ (additivo), mediati per mese → coefficienti lordi → normalizzati → netti.`,R`Dummy: una variabile 0/1 per mese; il suo coefficiente misura l'effetto di quel mese.`,R`Grafici: time plot (Y nel tempo) e seasonal plot (una linea per anno sui mesi o trimestri).`,R`Confronto tra modelli con il MAPE: vince l'errore percentuale medio più basso.`,R`Previsioni: trend estrapolato × coefficiente stagionale; prudenza su orizzonti lunghi.`,R`Istat oggi destagionalizza con TRAMO-SEATS (prima X11-ARIMA).`],
+f:[[R`Modello additivo`,R`Y_t=T_t+C_t+S_t+A_t`,''],[R`Modello moltiplicativo`,R`Y_t=T_t\cdot C_t\cdot S_t\cdot A_t`,''],[R`Trend lineare`,R`\hat T_t=\beta_0+\beta_1t`,R`Stimato con OLS usando $t=1,2,\dots$ come esplicativa.`],[R`Media mobile centrata (trimestri)`,R`M_t=\frac{\tfrac12Y_{t-2}+Y_{t-1}+Y_t+Y_{t+1}+\tfrac12Y_{t+2}}{4}`,R`Per dati mensili: 12 termini con mezzo peso ai due estremi.`],[R`Serie destagionalizzata`,R`D_t=\frac{Y_t}{S_i}\quad\text{oppure}\quad D_t=Y_t-S_i`,''],[R`Previsione`,R`\hat y_t=\hat T_t\cdot S_i`,''],[R`MAPE`,R`MAPE=\frac{100}{m}\sum\left|\frac{y_t-\hat y_t}{y_t}\right|`,'']],
+e:{t:R`fatturato di una catena di alberghi`,q:R`Fatturato trimestrale 2006–2011 (24 trimestri). Coefficienti stagionali moltiplicativi: I 0,932, II 0,966, III 1,080, IV 1,022. Il trend sulla serie destagionalizzata è $\hat T_t=9366+654t$. Prevedi il 2012.`,p:[R`Il 2012 corrisponde a $t=25,\dots,28$.`,R`Trend: $9366+654\cdot25=25.716$; poi 26.370, 27.024, 27.678.`,R`Si ristagionalizza: $25.716\cdot0{,}932=23.967$; $26.370\cdot0{,}966=25.473$; $27.024\cdot1{,}080=29.186$; $27.678\cdot1{,}022=28.287$.`,R`Il terzo trimestre (estate) resta il picco. Il modello moltiplicativo era stato scelto perché ha MAPE 1,14% contro 1,35% dell'additivo.`]},
+w:[R`Cercare la stagionalità in dati annuali.`,R`Usare una media mobile a 4 termini non centrata: con periodo pari si centra.`,R`Coefficienti additivi che non sommano a zero (o moltiplicativi con media diversa da 1): vanno normalizzati.`,R`Prevedere con il solo trend e dimenticare di ristagionalizzare.`],
+q:[{q:R`Su dati mensili, la media mobile centrata a 12 termini elimina:`,o:[R`il trend`,R`stagionalità e componente accidentale`,R`il ciclo`,R`tutte le componenti`],a:1,s:R`Resta una stima del trend-ciclo.`},
+{q:R`Dato del I trimestre 2011: 21.342; coefficiente stagionale 0,932. Valore destagionalizzato?`,n:22899,t:2,s:R`$21.342/0{,}932=22.899$.`},
+{q:R`Trend $9366+654t$, coefficiente 0,932. Previsione per $t=25$?`,n:23967,t:2,s:R`$(9366+654\cdot25)\cdot0{,}932=25.716\cdot0{,}932=23.967$.`},
+{q:R`MAPE additivo 1,35%, moltiplicativo 1,14%. Quale scegli?`,o:[R`l'additivo`,R`il moltiplicativo`,R`indifferente`,R`nessuno dei due`],a:1,s:R`Errore percentuale medio più basso.`},
+{q:R`Il ciclo di Juglar dura circa:`,o:[R`3,5 anni`,R`7–11 anni`,R`20 anni`,R`un anno`],a:1,s:R`Kitchin è il breve (3,5), Kuznets il lungo (20).`},
+{q:R`Coefficienti additivi netti: I −1195, II −580, III +1436. Quanto vale il IV?`,n:339,t:0,s:R`Devono sommare a zero: $1195+580-1436=339$.`},
+{q:R`Quanto deve valere la media dei coefficienti stagionali netti di un modello moltiplicativo?`,n:1,t:.001,s:R`Così la stagionalità si compensa nell'anno.`},
+{q:R`Cosa distingue una serie storica dai dati di una regressione semplice?`,o:[R`ci sono più variabili`,R`l'ordine temporale dei dati conta`,R`non si possono fare grafici`,R`non si usa la media`],a:1,s:R`Nella regressione le coppie si possono riordinare; nella serie l'ordine è l'informazione.`}],
+c:[[R`Le quattro componenti di una serie storica`,R`Trend, ciclo, stagionalità, componente accidentale.`],[R`Modello additivo e moltiplicativo`,R`$Y=T+C+S+A$ oppure $Y=T\cdot C\cdot S\cdot A$.`],[R`Durata dei cicli`,R`Kitchin circa 3,5 anni; Juglar 7–11; Kuznets circa 20.`],[R`Cosa elimina la media mobile a 12 termini su dati mensili?`,R`Stagionalità e componente accidentale: resta il trend-ciclo.`],[R`Destagionalizzare (moltiplicativo)`,R`Dividere ogni dato per il coefficiente stagionale netto del suo periodo.`],[R`Variabile dummy`,R`Vale 1 nel periodo a cui si riferisce e 0 altrove; il coefficiente misura l'effetto di quel periodo.`],[R`Passi della previsione classica`,R`Coefficienti stagionali → serie destagionalizzata → trend → estrapolazione → moltiplicare per il coefficiente.`],[R`A cosa serve il MAPE?`,R`Errore percentuale assoluto medio: confronta modelli; vince il più basso.`]]},
+
+{id:11,t:R`Modelli di previsione`,l:R`Lezioni 37–39`,y:R`Prevedere e giudicare le previsioni: smorzamento, test sui residui, modelli AR.`,
+s:R`<p>Oltre alla scomposizione classica, il corso presenta strumenti per prevedere e per giudicare le previsioni. Il <b>trend-ciclo</b> si stima con medie mobili quando una funzione matematica non basta. Lo <b>smorzamento esponenziale</b> prevede il valore successivo come media ponderata del passato, con pesi che calano man mano che ci si allontana nel tempo.</p><p>Un modello è adeguato se i suoi residui sono puro caso: lo si verifica con il test dei <b>punti di svolta</b> e quello del <b>segno delle differenze</b>. La <b>qualità della previsione</b> si misura confrontando previsto e realizzato: errore medio, errore assoluto medio, errore quadratico medio con la sua scomposizione, indice di Theil, indice di Giano.</p><p>L'approccio <b>moderno</b> di Box e Jenkins non separa le componenti: descrive la serie con il suo stesso passato. L'<b>autocorrelazione</b> e il <b>correlogramma</b> guidano la scelta di un modello <b>autoregressivo</b> AR(p).</p>`,
+k:[R`Smorzamento: $\delta$ vicino a 1 → previsione rigida (pesa il passato); vicino a 0 → flessibile (pesa l'ultimo dato).`,R`Punto di svolta in $t$ se $(x_t-x_{t-1})(x_{t+1}-x_t)<0$: un picco o una valle.`,R`Pochi punti di svolta rispetto all'atteso → la serie non è casuale (c'è trend o ciclo).`,R`Previsione dei punti di svolta: errore di prima specie = previsto ma non avvenuto; di seconda specie = avvenuto ma non previsto.`,R`$|EM|\approx EAM$: errori sistematici dello stesso segno. $EM$ piccolo rispetto a $EAM$: errori senza direzione.`,R`$MQE^2$ = errore sistematico (medie diverse) + di variabilità + di covarianza; il primo è il più grave, l'ultimo il meno grave.`,R`Indice di Giano $J>1$: previsioni peggiorate nel secondo periodo; $J<1$ migliorate.`,R`Stazionaria: media e varianza costanti, senza trend né periodicità. White noise: valori incorrelati a media e varianza costanti.`,R`Correlogramma: decadimento lento = trend; picchi ai ritardi 12 (o 4) = stagionalità; valori piccoli e sparsi = stazionaria. L'autocorrelazione parziale toglie l'effetto dei ritardi intermedi.`,R`Serie con trend: si modella la differenza $\Delta Y_t=Y_t-Y_{t-1}$. I residui di un AR devono essere normali, a media nulla e non autocorrelati.`],
+f:[[R`Smorzamento esponenziale`,R`\hat Y_{t+1}=\delta\,\hat Y_t+(1-\delta)\,Y_t`,R`Notazione del corso. In molti testi il peso del dato nuovo si chiama $\alpha=1-\delta$.`],[R`Test dei punti di svolta`,R`z=\frac{\hat p-\frac{2(n-2)}{3}}{\sqrt{\frac{16n-29}{90}}}`,R`Circa normale per $n\ge25$.`],[R`Test del segno delle differenze`,R`z=\frac{\hat d-\frac{n-1}{2}}{\sqrt{\frac{n+1}{12}}}`,R`$\hat d$ = numero di differenze consecutive positive.`],[R`Errori di previsione`,R`EM=\tfrac1n\sum e_t,\quad EAM=\tfrac1n\sum|e_t|,\quad MQE=\sqrt{\tfrac1n\sum e_t^2}`,R`$e_t=p_t-r_t$ (previsto meno realizzato).`],[R`Scomposizione dell'MQE`,R`MQE^2=(\bar p-\bar r)^2+(s_p-s_r)^2+2s_ps_r(1-r_{pr})`,R`Divise per $MQE^2$ danno ES + EV + EC = 1.`],[R`Indice di Theil`,R`U=\frac{\sqrt{\sum(p_t-r_t)^2}}{\sqrt{\sum r_t^2}}`,R`MQE normalizzato per confrontare più serie; 0 = previsione perfetta. Versione più comune: controlla quella della dispensa.`],[R`Indice di Giano`,R`J=\frac{\frac{1}{n_2}\sum_{(2)}e_t^2}{\frac{1}{n_1}\sum_{(1)}e_t^2}`,''],[R`Autocorrelazione`,R`\rho(k)=\frac{\text{Cov}(X_t,X_{t-k})}{Var(X_t)}`,''],[R`Modello AR(p)`,R`Y_t=\alpha_0+\alpha_1Y_{t-1}+\dots+\alpha_pY_{t-p}+\varepsilon_t`,''],[R`Differenze prime`,R`\Delta Y_t=Y_t-Y_{t-1}`,'']],
+e:{t:R`smorzamento e punti di svolta (esempio costruito qui)`,q:R`(a) Con $\delta=0{,}7$, previsione precedente 100 e dato osservato 110, qual è la previsione successiva? (b) Una serie di residui con $n=30$ ha 12 punti di svolta: è casuale?`,p:[R`(a) $\hat Y_{t+1}=0{,}7\cdot100+0{,}3\cdot110=103$: la previsione si muove solo in parte verso il nuovo dato.`,R`(b) Atteso: $2(30-2)/3=18{,}67$; varianza $(16\cdot30-29)/90=5{,}01$, sqm 2,24.`,R`$z=(12-18{,}67)/2{,}24=-2{,}98$: $|z|>1{,}96$, si rifiuta la casualità.`,R`Troppo pochi punti di svolta: nei residui resta una struttura (trend o ciclo non catturato).`]},
+w:[R`Invertire il ruolo di $\delta$: qui è il peso della previsione passata.`,R`Stimare un AR su una serie con trend senza differenziarla.`,R`Accettare un modello con residui autocorrelati.`,R`Confondere errore di prima e seconda specie nella previsione dei punti di svolta.`],
+q:[{q:R`Nello smorzamento esponenziale, con $\delta$ vicino a 1 la previsione è:`,o:[R`flessibile, segue l'ultimo dato`,R`rigida, pesa soprattutto il passato`,R`uguale all'ultimo dato`,R`sempre nulla`],a:1,s:R`$\hat Y_{t+1}=\delta\hat Y_t+(1-\delta)Y_t$: con $\delta\approx1$ conta quasi solo la previsione precedente.`},
+{q:R`$\delta=0{,}6$, $\hat Y_t=50$, $Y_t=60$. Previsione $\hat Y_{t+1}$?`,n:54,t:.01,s:R`$0{,}6\cdot50+0{,}4\cdot60=54$.`},
+{q:R`Numero atteso di punti di svolta in una serie casuale di 30 valori?`,n:18.67,t:.01,s:R`$2(30-2)/3=18{,}67$.`},
+{q:R`L'errore medio è quasi uguale, in valore assoluto, all'errore assoluto medio. Significa che:`,o:[R`le previsioni sono perfette`,R`gli errori sono sistematici, quasi tutti dello stesso segno`,R`gli errori si compensano`,R`l'MQE è zero`],a:1,s:R`Se gli errori avessero segni diversi, EM sarebbe molto più piccolo di EAM.`},
+{q:R`L'indice di Giano vale 1,4. Le previsioni nel secondo periodo sono:`,o:[R`migliorate`,R`peggiorate`,R`invariate`,R`perfette`],a:1,s:R`$J>1$: errori quadratici medi più grandi nel secondo periodo.`},
+{q:R`Il correlogramma di una serie mensile ha picchi ai ritardi 12 e 24. Indica:`,o:[R`stazionarietà`,R`stagionalità annuale`,R`white noise`,R`assenza di trend`],a:1,s:R`Correlazione forte con lo stesso mese degli anni precedenti.`},
+{q:R`Prima di stimare un AR su una serie con trend crescente conviene:`,o:[R`differenziarla`,R`elevarla al quadrato`,R`togliere metà dei dati`,R`nulla`],a:0,s:R`Il modello AR del corso va applicato a serie senza trend: si usa $\Delta Y_t$.`},
+{q:R`Un punto di svolta previsto che poi non si verifica è un errore di:`,o:[R`prima specie`,R`seconda specie`,R`terza specie`,R`campionamento`],a:0,s:R`Seconda specie è il contrario: avvenuto ma non previsto.`},
+{q:R`Nella scomposizione dell'MQE, quale parte è la più grave?`,o:[R`l'errore sistematico (medie diverse)`,R`l'errore di variabilità`,R`l'errore di covarianza`,R`sono equivalenti`],a:0,s:R`Vuol dire non aver previsto nemmeno il livello medio del fenomeno.`}],
+c:[[R`Smorzamento esponenziale: ruolo di $\delta$`,R`$\hat Y_{t+1}=\delta\hat Y_t+(1-\delta)Y_t$. $\delta$ vicino a 1: previsione rigida; vicino a 0: segue l'ultimo dato.`],[R`Punto di svolta`,R`Un picco o una valle: $(x_t-x_{t-1})(x_{t+1}-x_t)<0$.`],[R`Errore di prima e seconda specie (Theil)`,R`Prima: punto di svolta previsto ma non avvenuto. Seconda: avvenuto ma non previsto.`],[R`EM vicino a EAM in valore assoluto`,R`Errori sistematici, quasi tutti dello stesso segno.`],[R`Le tre parti di $MQE^2$`,R`Errore sistematico, di variabilità, di covarianza. Il primo è il più grave.`],[R`Indice di Giano`,R`Confronta gli errori di due periodi: $J>1$ peggioramento, $J<1$ miglioramento.`],[R`Serie stazionaria e white noise`,R`Stazionaria: media e varianza costanti, senza trend né periodicità. White noise: valori incorrelati a media e varianza costanti.`],[R`Correlogramma con picchi ai ritardi 12 e 24`,R`Stagionalità mensile.`],[R`Modello AR(p)`,R`$Y_t=\alpha_0+\alpha_1Y_{t-1}+\dots+\alpha_pY_{t-p}+\varepsilon_t$: la serie spiegata dal suo passato. Con trend si modella $\Delta Y_t$.`]]}
+];
+
+const STEPS=[[R`Leggi dispensa e sintesi`,R`La sintesi del modulo dice cosa conta davvero e come si collega al resto.`],[R`Rifai l'esempio a mano`,R`Copri i passaggi e prova da solo; poi controlla i numeri nel Laboratorio.`],[R`Quiz del modulo`,R`Obiettivo 80%. Sotto, rileggi le trappole e riprova.`],[R`Flashcard ogni giorno`,R`Cinque minuti al giorno: il sistema ripropone le carte che stai per dimenticare.`],[R`Simulazione finale`,R`15 domande miste da tutto il corso, finché resti stabilmente sopra l'80%.`]];
+
+/*MATH*/
+const S={
+num:s=>{s=String(s).trim().replace(/[−–]/g,'-').replace('%','').replace(',','.');return s===''?NaN:+s},
+nums:s=>String(s).replace(/[−–]/g,'-').replace(/,/g,'.').split(/[\s;]+/).filter(Boolean).map(Number).filter(Number.isFinite),
+desc(a){const x=a.slice().sort((p,q)=>p-q),n=x.length,m=x.reduce((s,v)=>s+v,0)/n;
+ const qf=p=>{const k=n*p,r=Math.round(k);return Math.abs(k-r)<1e-9?(x[r-1]+x[r])/2:x[Math.ceil(k)-1]};
+ const cnt=new Map;x.forEach(v=>cnt.set(v,(cnt.get(v)||0)+1));const mx=Math.max(...cnt.values());
+ const vp=x.reduce((s,v)=>s+(v-m)**2,0)/n,sd=Math.sqrt(vp);
+ return{n,m,me:qf(.5),q1:qf(.25),q3:qf(.75),mo:mx>1?[...cnt].filter(e=>e[1]===mx).map(e=>e[0]):[],vp,vc:vp*n/(n-1),sd,cv:sd/Math.abs(m)*100,r:x[n-1]-x[0]}},
+phi(z){const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-(z*z)/2),p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-p:p},
+iphi(p){let lo=-10,hi=10;for(let i=0;i<100;i++){const m=(lo+hi)/2;S.phi(m)<p?lo=m:hi=m}return(lo+hi)/2},
+binom(n,p){const q=1-p,P=[];if(p===0||p===1){for(let k=0;k<=n;k++)P.push((p===0?k===0:k===n)?1:0);return P}
+ let v=Math.exp(n*Math.log(q));for(let k=0;k<=n;k++){P.push(v);v=v*(n-k)/(k+1)*p/q}return P},
+reg(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let c=0,vx=0,vy=0;
+ for(let i=0;i<n;i++){c+=(x[i]-mx)*(y[i]-my);vx+=(x[i]-mx)**2;vy+=(y[i]-my)**2}c/=n;vx/=n;vy/=n;
+ const r=c/Math.sqrt(vx*vy),b1=c/vx;return{n,mx,my,c,sx:Math.sqrt(vx),sy:Math.sqrt(vy),r,b1,b0:my-b1*mx,r2:r*r}},
+chi(t){const h=t.length,k=t[0].length,rs=t.map(r=>r.reduce((a,b)=>a+b,0)),cs=t[0].map((_,j)=>t.reduce((a,r)=>a+r[j],0)),n=rs.reduce((a,b)=>a+b,0);
+ const e=t.map((r,i)=>r.map((_,j)=>rs[i]*cs[j]/n));let c=0;t.forEach((r,i)=>r.forEach((v,j)=>{c+=(v-e[i][j])**2/e[i][j]}));
+ return{n,e,chi:c,v:Math.sqrt(c/(n*Math.min(h-1,k-1)))}}
+};
+/*END*/
+
+const app=document.getElementById('app');
+const K='statistica-studio-v1';
+let st={q:{},c:{},r:{}};
+try{const o=JSON.parse(localStorage.getItem(K));if(o)st={q:o.q||{},c:o.c||{},r:o.r||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=(x,d=4)=>Number.isFinite(x)?x.toLocaleString('it-IT',{maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fx=s=>{try{return katex.renderToString(s,{displayMode:true,throwOnError:false})}catch(e){return '<code>'+esc(s)+'</code>'}};
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CARDS=M.flatMap(m=>m.c.map((c,i)=>({id:m.id+'-'+i,m:m.id,f:c[0],b:c[1]})));
+const ALLQ=M.flatMap(m=>m.q.map(q=>Object.assign({},q,{q:'<span class="tag">M'+m.id+'</span> '+q.q})));
+const isDue=c=>{const s=st.c[c.id];return !s||s.d<=day()};
+const cardPct=m=>{const cs=CARDS.filter(c=>c.m===m.id);return Math.round(100*cs.filter(c=>(st.c[c.id]?.b||0)>=3).length/cs.length)};
+const qb=m=>st.q['m'+m.id]||0;
+const mast=m=>Math.round(.6*qb(m)+.4*cardPct(m));
+const status=m=>qb(m)>=80?'Padroneggiato':(qb(m)>0||CARDS.some(c=>c.m===m.id&&st.c[c.id]))?'In corso':'Da iniziare';
+
+function vPercorso(){
+ const tot=Math.round(M.reduce((a,m)=>a+mast(m),0)/M.length),due=CARDS.filter(isDue),nuove=due.filter(c=>!st.c[c.id]).length;
+ const next=M.find(m=>status(m)!=='Padroneggiato')||M[0],ex=st.r.esame;
+ return `<section class="band"><div class="wrap hg"><div>
+<h1>Statistica, dalla prima tabella al modello AR</h1>
+<p class="lead">Le 38 dispense del corso riorganizzate in 11 moduli. Per ognuno: sintesi, formule, un esempio svolto, le trappole tipiche e un quiz. Le flashcard tornano quando stai per dimenticarle.</p>
+<div class="kpi"><div><b>${tot}%</b><span>padronanza complessiva</span></div><div><b>${M.filter(m=>status(m)==='Padroneggiato').length}/11</b><span>moduli padroneggiati</span></div><div><b>${due.length}</b><span>flashcard per oggi</span></div></div>
+<div class="today box"><h2>Oggi</h2><a class="btn" href="#modulo-${next.id}">Studia il modulo ${next.id}: ${next.t}</a><a class="btn alt" href="#flashcard">Ripassa ${due.length} flashcard${nuove?` (${nuove} nuove)`:''}</a><a class="btn alt" href="#quiz">Simulazione d'esame${ex?` · ultima ${ex.p}%`:''}</a></div>
+</div><div><ol class="route box" aria-label="Moduli del corso">${M.map(m=>`<li><a href="#modulo-${m.id}"><span class="no">${m.id}</span><span class="tt"><b>${m.t}</b><small>${m.l} · ${m.y}</small></span><span class="pr"><span class="bar"><i style="width:${mast(m)}%"></i></span><small>${status(m)} · ${mast(m)}%</small></span></a></li>`).join('')}</ol>
+<p class="mut" style="margin-top:8px;font-size:14px">Padronanza = 60% miglior quiz del modulo + 40% flashcard consolidate.</p></div></div></section>
+<section class="band green"><div class="wrap"><h2>Come usarlo</h2><ol class="steps">${STEPS.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></section>`}
+
+function vModulo(m){const i=m.id;
+ return `<section class="band head"><div class="wrap"><p class="kick">Modulo ${i} di 11 · ${m.l}</p><h1>${m.t}</h1><p class="lead">${m.y}</p>
+<div class="scroll sub"><button data-go="s-sin">Sintesi</button><button data-go="s-for">Formule</button><button data-go="s-es">Esempio</button><button data-go="s-tr">Trappole</button><button data-go="s-quiz">Quiz</button></div></div></section>
+<section class="band"><div class="wrap two"><div id="s-sin" class="sin"><h2>Sintesi</h2>${m.s}<h2>Idee chiave</h2><ul class="keys">${m.k.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+<aside id="s-for" class="box frm"><h2>Formule</h2>${m.f.map(f=>`<div class="f"><b>${f[0]}</b>${fx(f[1])}${f[2]?`<small>${f[2]}</small>`:''}</div>`).join('')}</aside></div></section>
+<section class="band pinkb" id="s-es"><div class="wrap"><h2>Esempio svolto: ${m.e.t}</h2><p>${m.e.q}</p><ol>${m.e.p.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>
+<section class="band"><div class="wrap two"><div id="s-tr"><h2>Trappole tipiche</h2><ul>${m.w.map(w=>`<li>${w}</li>`).join('')}</ul></div>${m.x?`<div class="box err"><h2>Errori nella dispensa</h2><ul>${m.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div></section>
+<section class="band" id="s-quiz" style="padding-top:0"><div class="wrap"><h2>Quiz del modulo${qb(m)?` · migliore ${qb(m)}%`:''}</h2><div id="qz"></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap nav2">${i>1?`<a class="btn alt" href="#modulo-${i-1}">← Modulo ${i-1}</a>`:'<span></span>'}<a class="btn alt" href="#flashcard" data-fm="${i}">Flashcard del modulo</a>${i<11?`<a class="btn" href="#modulo-${i+1}">Modulo ${i+1} →</a>`:'<a class="btn" href="#quiz">Simulazione d\'esame</a>'}</div></section>`}
+
+let cur=null;
+function startQuiz(qs,key,el){cur={qs,key,el,a:{}};
+ el.innerHTML=`<p class="score" id="qscore"></p>`+qs.map((q,i)=>`<div class="q box" id="q${i}"><p><b>${i+1}.</b> ${q.q}</p>${q.o?`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div>`:`<div class="num"><label class="sr" for="qi${i}">Risposta alla domanda ${i+1}</label><input id="qi${i}" inputmode="decimal" autocomplete="off" placeholder="La tua risposta"><button class="btn" data-q="${i}" data-chk="1">Verifica</button></div>`}<div class="sol" id="qs${i}" aria-live="polite"></div></div>`).join('')+`<div id="qend"></div>`;
+ score();tex(el)}
+function startExam(){startQuiz(shuffle(ALLQ.slice()).slice(0,15),'esame',document.getElementById('qz'))}
+function answer(i,ok){if(i in cur.a)return;cur.a[i]=ok;const q=cur.qs[i],b=document.getElementById('q'+i);
+ b.classList.add(ok?'good':'bad');b.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+ if(q.o)b.querySelectorAll('.opt')[q.a].classList.add('ok');
+ const s=document.getElementById('qs'+i);s.innerHTML=`<p><b>${ok?'Corretto.':'Non proprio.'}</b> ${q.o?'':'Risultato atteso: '+fmt(q.n)+'. '}${q.s}</p>`;tex(s);score()}
+function score(){const n=Object.keys(cur.a).length,c=Object.values(cur.a).filter(Boolean).length,L=cur.qs.length;
+ document.getElementById('qscore').textContent=`${n} di ${L} risposte · ${c} corrette`;
+ if(n<L)return;const p=Math.round(100*c/L);
+ if(cur.key==='esame')st.r.esame={p,d:day()};else st.q[cur.key]=Math.max(st.q[cur.key]||0,p);save();
+ document.getElementById('qend').innerHTML=`<div class="endq box"><p><b>${p}%</b>${p>=80?'Ottimo: argomento consolidato.':p>=60?'Buona base: rileggi le trappole e riprova.':'Torna alla sintesi e all\'esempio svolto, poi riprova.'}</p><button class="btn" data-act="redo">${cur.key==='esame'?'Nuova simulazione':'Rifai il quiz'}</button></div>`}
+
+function vQuiz(){return `<section class="band head"><div class="wrap"><h1>Quiz e simulazione</h1><p class="lead">Scegli un modulo o fai una simulazione con 15 domande pescate da tutto il corso. Nelle domande numeriche puoi usare la virgola.</p>
+<div class="pick"><label for="qsel">Cosa vuoi fare</label><select id="qsel"><option value="esame">Simulazione d'esame · 15 domande miste</option>${M.map(m=>`<option value="${m.id}">Modulo ${m.id} · ${m.t}${qb(m)?` (migliore ${qb(m)}%)`:''}</option>`).join('')}</select><button class="btn" data-act="qgo">Inizia</button></div></div></section>
+<section class="band"><div class="wrap" id="qz"></div></section>`}
+
+let fcM=0,fq=[],fi=0,shown=false;
+function buildQ(){fq=CARDS.filter(c=>(!fcM||c.m===fcM)&&isDue(c));fq.sort((a,b)=>(st.c[a.id]?0:1)-(st.c[b.id]?0:1));fi=0;shown=false}
+function vFlash(){return `<section class="band head"><div class="wrap"><h1>Flashcard</h1><p class="lead">Ripetizione dilazionata a cinque scatole: se la sai, la carta sale e torna più tardi (dopo 1, 2, 4, 8, 16 giorni); se non la sai, riparte dalla prima e la rivedi oggi.</p>
+<div class="pick"><label for="fsel">Mazzo</label><select id="fsel"><option value="0">Tutti i moduli</option>${M.map(m=>`<option value="${m.id}"${fcM===m.id?' selected':''}>Modulo ${m.id} · ${m.t}</option>`).join('')}</select></div></div></section>
+<section class="band"><div class="wrap fc"><div id="card"></div><aside class="box boxes" id="boxes"></aside></div></section>`}
+function drawCard(){const el=document.getElementById('card'),c=fq[fi];
+ if(!c)el.innerHTML=`<div class="box pinkb done"><h2>Fatto per oggi</h2><p>Nessuna carta da ripassare in questo mazzo. Torna domani, oppure allenati con un quiz.</p><a class="btn" href="#quiz">Vai ai quiz</a></div>`;
+ else el.innerHTML=`<div class="box card"><p class="mut">Modulo ${c.m} · ${fq.length-fi} da ripassare · ${st.c[c.id]?'scatola '+st.c[c.id].b:'nuova'}</p><div class="front">${c.f}</div>${shown?`<div class="back">${c.b}</div><div class="rate"><button class="btn alt" data-r="0">Non la sapevo</button><button class="btn alt" data-r="1">Incerto</button><button class="btn" data-r="2">La sapevo</button></div>`:`<div class="rate"><button class="btn" data-act="show">Mostra risposta</button></div>`}<small>Tastiera: spazio per girare, 1 · 2 · 3 per rispondere.</small></div>`;
+ tex(el);
+ const pool=CARDS.filter(c=>!fcM||c.m===fcM),cnt=[0,0,0,0,0,0];pool.forEach(c=>cnt[st.c[c.id]?.b||0]++);
+ const lab=['Nuove','Scatola 1','Scatola 2','Scatola 3','Scatola 4','Scatola 5'];
+ document.getElementById('boxes').innerHTML=`<h2>Il tuo mazzo</h2>`+cnt.map((n,i)=>`<div class="bx"><span>${lab[i]}</span><span class="bar"><i style="width:${100*n/pool.length}%"></i></span><b>${n}</b></div>`).join('')+`<p class="mut" style="font-size:14px;margin-top:12px">Dalla scatola 3 in su una carta conta come consolidata. ${pool.length} carte in questo mazzo.</p>`}
+function rate(r){const c=fq[fi];if(!c||!shown)return;const s=st.c[c.id]||{b:0};let b=s.b,d;
+ if(r===0){b=1;d=day();fq.push(c)}else if(r===1){b=Math.max(1,b);d=day(1)}else{b=Math.min(5,b+1);d=day([1,2,4,8,16][b-1])}
+ st.c[c.id]={b,d};save();fi++;shown=false;drawCard()}
+
+function vForm(){return `<section class="band head"><div class="wrap"><h1>Formulario</h1><p class="lead">Tutte le formule del corso, con la notazione delle dispense. Cerca per nome o per modulo.</p>
+<div class="pick"><label for="fq">Cerca una formula</label><input id="fq" type="search" placeholder="es. varianza, chi-quadrato, intervallo"></div></div></section>
+<section class="band"><div class="wrap">${M.map(m=>`<div class="fg"><h2><a href="#modulo-${m.id}">${m.id}. ${m.t}</a></h2><div class="box">${m.f.map(f=>`<div class="fr" data-k="${esc((f[0]+' '+m.t).toLowerCase())}"><b>${f[0]}</b><div>${fx(f[1])}${f[2]?`<small>${f[2]}</small>`:''}</div></div>`).join('')}</div></div>`).join('')}<p id="fnone" class="mut" hidden>Nessuna formula trovata.</p></div></section>`}
+function filterF(v){v=v.trim().toLowerCase();let any=false;document.querySelectorAll('.fg').forEach(g=>{let vis=0;g.querySelectorAll('.fr').forEach(r=>{const ok=!v||r.dataset.k.includes(v);r.hidden=!ok;vis+=ok});g.hidden=!vis;any=any||vis>0});document.getElementById('fnone').hidden=any}
+
+const LAB=[
+{id:'d',t:'Statistiche descrittive',h:'Media, mediana, moda, quartili, varianza, sqm e CV di una serie di valori. Quartili con la regola delle posizioni usata nel corso.',in:[['d1','Valori (separati da spazi o a capo; la virgola è il decimale)','ta','52 44 43 44 40 29 31 39 35 39']]},
+{id:'n',t:'Normale',h:'Probabilità per X ~ N(μ, σ) e valore che corrisponde a una probabilità cumulata.',in:[['n1','Media μ','i','24'],['n2','Scarto quadratico medio σ (non la varianza)','i','2'],['n3','Estremo a','i','23'],['n4','Estremo b','i','26'],['n5','Probabilità cumulata per il calcolo inverso','i','0,75']]},
+{id:'b',t:'Binomiale',h:'Tabella di P(X = k) e delle cumulate.',in:[['b1','Numero di prove n (fino a 60)','i','6'],['b2','Probabilità di successo p','i','0,4']]},
+{id:'r',t:'Correlazione e regressione',h:'Covarianza, r, retta dei minimi quadrati, R² e previsione.',in:[['r1','Valori di X','ta','30 31 37 42 43 45 50'],['r2','Valori di Y','ta','134 112 136 109 105 87 56'],['r3','Previsione per x =','i','40']]},
+{id:'c',t:'Chi-quadrato e V di Cramér',h:'Frequenze osservate: una riga della tabella per riga di testo.',in:[['c1','Tabella osservata','ta','20 3 2\n2 27 6\n4 6 30']]},
+{id:'i',t:'Intervallo di confidenza',h:'Per una media con σ nota (o n ≥ 30), oppure per una proporzione lasciando vuoto σ.',in:[['i1','Media campionaria, oppure proporzione p','i','52'],['i2','σ (vuoto per una proporzione)','i','6'],['i3','Dimensione del campione n','i','36'],['i4','Livello di confidenza in %','i','95']]}];
+function vLab(){return `<section class="band head"><div class="wrap"><h1>Laboratorio</h1><p class="lead">Calcolatrici per controllare gli esercizi fatti a mano. Sono già compilate con dati delle dispense: cambia i numeri e premi Calcola.</p></div></section>
+<section class="band"><div class="wrap lab">${LAB.map(l=>`<div class="box calc"><h2>${l.t}</h2><p class="mut" style="margin:0">${l.h}</p>${l.in.map(f=>`<div><label for="${f[0]}">${f[1]}</label>${f[2]==='ta'?`<textarea id="${f[0]}">${esc(f[3])}</textarea>`:`<input id="${f[0]}" inputmode="decimal" value="${esc(f[3])}">`}</div>`).join('')}<button class="btn" data-calc="${l.id}">Calcola</button><div class="out" id="o-${l.id}" aria-live="polite"></div></div>`).join('')}</div></section>`}
+const dl=rows=>'<dl>'+rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>';
+const val=id=>document.getElementById(id).value;
+function calc(id){const o=document.getElementById('o-'+id),bad=m=>{o.innerHTML=`<p class="warn">${m}</p>`};
+ if(id==='d'){const a=S.nums(val('d1'));if(a.length<2)return bad('Servono almeno due valori.');const r=S.desc(a);
+  o.innerHTML=dl([['n',r.n],['Media',fmt(r.m)],['Mediana',fmt(r.me)],['Moda',r.mo.length?r.mo.map(v=>fmt(v)).join(' e '):'nessuna (tutti diversi)'],['Q1 · Q3',fmt(r.q1)+' · '+fmt(r.q3)],['Differenza interquartile',fmt(r.q3-r.q1)],['Campo di variazione',fmt(r.r)],['Varianza (÷ n)',fmt(r.vp)],['Varianza campionaria (÷ n−1)',fmt(r.vc)],['Scarto quadratico medio',fmt(r.sd)],['CV',fmt(r.cv,2)+'%']])}
+ if(id==='n'){const mu=S.num(val('n1')),sg=S.num(val('n2')),a=S.num(val('n3')),b=S.num(val('n4')),p=S.num(val('n5'));
+  if(![mu,sg,a,b].every(Number.isFinite)||sg<=0)return bad('Inserisci μ, un σ positivo e due estremi.');
+  const z1=(a-mu)/sg,z2=(b-mu)/sg,rows=[['z di a · z di b',fmt(z1,3)+' · '+fmt(z2,3)],['P(X < a)',fmt(S.phi(z1))],['P(X > b)',fmt(1-S.phi(z2))],['P(a < X < b)',fmt(S.phi(z2)-S.phi(z1))]];
+  if(p>0&&p<1){const z=S.iphi(p);rows.push(['z con Φ(z) = '+fmt(p),fmt(z,3)],['x = μ + zσ',fmt(mu+z*sg)])}
+  o.innerHTML=dl(rows)}
+ if(id==='b'){const n=S.num(val('b1')),p=S.num(val('b2'));if(!Number.isInteger(n)||n<1||n>60||!(p>=0&&p<=1))return bad('n intero tra 1 e 60, p tra 0 e 1.');
+  const P=S.binom(n,p);let cum=0;o.innerHTML=dl([['Media np',fmt(n*p)],['Varianza np(1−p)',fmt(n*p*(1-p))]])+`<div class="scroll"><table><thead><tr><th>k</th><th>P(X = k)</th><th>P(X ≤ k)</th></tr></thead><tbody>${P.map((v,k)=>(cum+=v,`<tr><td>${k}</td><td>${fmt(v)}</td><td>${fmt(Math.min(cum,1))}</td></tr>`)).join('')}</tbody></table></div>`}
+ if(id==='r'){const x=S.nums(val('r1')),y=S.nums(val('r2')),x0=S.num(val('r3'));if(x.length<2||x.length!==y.length)return bad('X e Y devono avere lo stesso numero di valori (almeno due).');
+  const r=S.reg(x,y);if(!Number.isFinite(r.r))return bad('X o Y sono costanti: la retta non è definita.');
+  o.innerHTML=dl([['n',r.n],['Medie x̄ · ȳ',fmt(r.mx)+' · '+fmt(r.my)],['Covarianza',fmt(r.c)],['σX · σY',fmt(r.sx)+' · '+fmt(r.sy)],['r',fmt(r.r)],['β1 (pendenza)',fmt(r.b1)],['β0 (intercetta)',fmt(r.b0)],['R²',fmt(r.r2)]].concat(Number.isFinite(x0)?[['ŷ per x = '+fmt(x0),fmt(r.b0+r.b1*x0)]]:[]))}
+ if(id==='c'){const t=val('c1').split('\n').map(S.nums).filter(r=>r.length);if(t.length<2||t.some(r=>r.length!==t[0].length)||t[0].length<2)return bad('Servono almeno 2 righe con lo stesso numero di valori (almeno 2).');
+  if(t.flat().some(v=>v<0))return bad('Le frequenze non possono essere negative.');const r=S.chi(t);if(!Number.isFinite(r.chi))return bad('Una riga o colonna ha totale zero.');
+  o.innerHTML=`<p style="margin:0 0 6px"><b>Frequenze teoriche n*</b></p><div class="scroll"><table><tbody>${r.e.map(row=>`<tr>${row.map(v=>`<td>${fmt(v,2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`+dl([['n',r.n],['χ²',fmt(r.chi)],['V di Cramér',fmt(r.v)]])}
+ if(id==='i'){const m=S.num(val('i1')),s=S.num(val('i2')),n=S.num(val('i3')),c=S.num(val('i4'));
+  if(!Number.isFinite(m)||!(n>=1)||!(c>0&&c<100))return bad('Controlla stima, n e livello (tra 0 e 100).');
+  const z=S.iphi(1-(1-c/100)/2);let es,lab;
+  if(Number.isFinite(s)){if(s<=0)return bad('σ deve essere positivo.');es=s/Math.sqrt(n);lab='σ/√n'}else{if(!(m>0&&m<1))return bad('Per una proporzione p deve stare tra 0 e 1.');es=Math.sqrt(m*(1-m)/n);lab='√(p(1−p)/n)'}
+  o.innerHTML=dl([['z',fmt(z,3)],['Errore standard '+lab,fmt(es)],['Margine z·ES',fmt(z*es)],['Intervallo',fmt(m-z*es)+' ; '+fmt(m+z*es)]])+(n<30&&Number.isFinite(s)?'<p class="mut" style="font-size:14px">Con n &lt; 30 e σ stimata dal campione servirebbe la t di Student.</p>':'')}
+}
+
+function vErr(){const E=M.flatMap(m=>(m.x||[]).map(x=>[m,x]));
+ return `<section class="band head"><div class="wrap"><h1>Errori trovati nelle dispense</h1><p class="lead">${E.length} punti in cui testo e calcoli non tornano, ricontrollati a mano. Se all'esame trovi lo stesso esercizio, fidati del procedimento.</p></div></section>
+<section class="band"><div class="wrap"><ol class="route box errl">${E.map(([m,x])=>`<li><a href="#modulo-${m.id}"><b>Modulo ${m.id} · ${m.t}</b></a><p style="margin:6px 0 0">${x}</p></li>`).join('')}</ol></div></section>`}
+
+const V={percorso:vPercorso,formulario:vForm,quiz:vQuiz,flashcard:vFlash,laboratorio:vLab,errata:vErr};
+function route(){let h=location.hash.slice(1)||'percorso';const mm=h.match(/^modulo-(\d+)$/),m=mm&&M[+mm[1]-1];if(!m&&!V[h])h='percorso';
+ app.innerHTML=m?vModulo(m):V[h]();
+ document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(m?'percorso':h)));
+ tex(app);
+ if(m)startQuiz(m.q,'m'+m.id,document.getElementById('qz'));
+ else if(h==='quiz')startExam();
+ else if(h==='flashcard'){buildQ();drawCard()}
+ else if(h==='laboratorio')LAB.forEach(l=>calc(l.id));
+ window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.fm)fcM=+d.fm;
+ if(d.go){document.getElementById(d.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if(d.o!=null){const i=+d.q,j=+d.o,ok=j===cur.qs[i].a;if(!ok)t.classList.add('ko');answer(i,ok);return}
+ if(d.chk){const i=+d.q,inp=document.getElementById('qi'+i),v=S.num(inp.value),q=cur.qs[i];if(!Number.isFinite(v)){inp.focus();return}answer(i,Math.abs(v-q.n)<=(q.t||0)+1e-9);return}
+ if(d.act==='redo'){cur.key==='esame'?startExam():startQuiz(cur.qs,cur.key,cur.el);cur.el.scrollIntoView();return}
+ if(d.act==='qgo'){const v=document.getElementById('qsel').value;v==='esame'?startExam():startQuiz(M[+v-1].q,'m'+v,document.getElementById('qz'));return}
+ if(d.act==='show'){shown=true;drawCard();return}
+ if(d.r!=null){rate(+d.r);return}
+ if(d.calc)calc(d.calc)});
+document.addEventListener('change',e=>{if(e.target.id==='fsel'){fcM=+e.target.value;buildQ();drawCard()}});
+document.addEventListener('input',e=>{if(e.target.id==='fq')filterF(e.target.value)});
+document.addEventListener('keydown',e=>{const t=e.target;
+ if(t.id&&t.id.startsWith('qi')&&e.key==='Enter'){t.nextElementSibling?.click();return}
+ if(!document.getElementById('card')||/INPUT|SELECT|TEXTAREA|BUTTON/.test(t.tagName))return;
+ if(e.key===' '&&!shown&&fq[fi]){e.preventDefault();shown=true;drawCard()}
+ else if(shown&&['1','2','3'].includes(e.key))rate(+e.key-1)});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
