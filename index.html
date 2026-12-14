@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio di Statistica</title>
-<meta name="claude:search" content="Sistema di studio interattivo per un corso universitario di Statistica descrittiva e inferenziale, diviso in undici moduli. Ogni modulo ha lezioni discorsive con rimandi ai PDF delle dispense, sintesi, formule, esempio svolto, trappole e quiz corretto al momento; ci sono flashcard a ripetizione dilazionata, un formulario ricercabile e calcolatrici per gli esercizi. Pagina bianca a blocchi verde smeraldo e rosa, come una confezione di farmaco; simile a un quaderno di ripasso o a un'app di quiz e flashcard.">
+<meta name="claude:search" content="Sistema di studio interattivo per un corso universitario di Statistica descrittiva e inferenziale, diviso in undici moduli. Ogni modulo ha lezioni discorsive con rimandi ai PDF delle dispense, sintesi, formule, esempio svolto, trappole e quiz corretto al momento; ci sono flashcard a ripetizione dilazionata, un formulario ricercabile e calcolatrici per gli esercizi. In alto una grande curva normale fa da barra di avanzamento del corso; c'è un tutor in chat per fare domande. Grafica da strumento di precisione, alluminio, nero e arancio; simile a un quaderno di ripasso o a un'app di quiz e flashcard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#e9f4ee);--mut:light-dark(#45514c,#a3b8ad);--em:#00a86b;--emb:light-dark(#00a86b,#0a6644);--emt:light-dark(#04140d,#effff6);--pk:light-dark(#ffd6e0,#4a1f2e);--tr:light-dark(#e5efe9,#163529);--hot:#e0336f}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--pn:light-dark(#fff,#1d1f23);--ink:light-dark(#0c0d0f,#eceef1);--mut:light-dark(#5a5e66,#9ca1aa);--ln:light-dark(#cfd2d6,#30333a);--tr:light-dark(#dfe1e4,#272a30);--or:#ff4f00;--ort:light-dark(#c23b00,#ff7a3d);--dk:light-dark(#0c0d0f,#0b0c0d);--dkt:#f2f3f5;--em:var(--or);--emb:var(--dk);--emt:var(--dkt);--pk:var(--pn);--hot:var(--or)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 a{color:inherit}
-h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
-h1{font-size:clamp(32px,5.2vw,52px);letter-spacing:-.01em}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:600;letter-spacing:-.02em}
+h1{font-size:clamp(32px,5vw,52px)}
 h2{font-size:clamp(22px,2.6vw,28px)}
 p{margin:0 0 .8em}
 ul,ol{padding-left:1.2em}
@@ -25,121 +25,162 @@ li{margin:.35em 0}
 small{font-size:13px;color:var(--mut);display:block}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.lead{font-size:clamp(17px,1.8vw,19px);max-width:62ch}
+.lead{font-size:clamp(17px,1.8vw,19px);max-width:62ch;color:var(--mut)}
 .mut{color:var(--mut)}
-.box{border:2px solid var(--ink);background:var(--bg)}
+.box{border:1px solid var(--ln);background:var(--pn);border-radius:14px}
 .scroll{overflow-x:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.top{background:var(--emb);color:var(--emt);padding:0 max(5vw,16px)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{background:var(--dk);color:var(--dkt);padding:0 max(5vw,16px)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
-.brand{font-weight:800;font-size:20px;text-decoration:none;padding:12px 0}
+.brand{font-weight:600;font-size:19px;text-decoration:none;padding:12px 0}
+.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-right:10px}
 .top nav{display:flex;overflow-x:auto}
-.top nav a{flex:none;text-decoration:none;font-weight:600;min-height:48px;padding:0 14px;display:flex;align-items:center}
-.top nav a.on{background:var(--emt);color:var(--emb)}
-.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.btn.alt{background:transparent;color:var(--ink)}
+.top nav a{flex:none;text-decoration:none;font-weight:500;min-height:52px;padding:0 14px;display:flex;align-items:center;color:#b9bcc2}
+.top nav a:hover{color:#fff}
+.top nav a.on{color:#fff;box-shadow:inset 0 -3px 0 var(--or)}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border:1px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ln)}
+.btn.alt:hover{border-color:var(--ink)}
+.btn.go{background:var(--or);border-color:var(--or);color:#160700}
 .btn:disabled{opacity:.5;cursor:default}
-input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;width:100%}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink);width:100%}
 textarea{min-height:88px;resize:vertical}
 label{font-weight:600;display:block;margin-bottom:4px}
-.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
-.kpi{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 24px}
-.kpi b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;line-height:1}
+.hero{padding-bottom:0}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 40px}
+.hrow h1{max-width:16ch;margin:0}
+.kpi{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0}
+.kpi b{display:block;font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1;letter-spacing:-.03em}
+.kpi b.o{color:var(--ort)}
 .kpi span{font-size:14px;color:var(--mut)}
-.today{background:var(--pk);padding:20px;display:grid;gap:10px}
+.curve{position:relative;height:clamp(230px,30vw,380px);margin-top:clamp(16px,3vw,32px)}
+.curve svg{position:absolute;inset:0 0 34px;width:100%;height:calc(100% - 34px);overflow:visible}
+.tk{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;font-size:14px;font-weight:600;color:var(--mut);min-width:28px;min-height:34px;justify-content:flex-end}
+.tk::before{content:"";width:1px;height:10px;background:var(--ink);margin-bottom:4px}
+.tk.ok{color:var(--ink)}
+.tk:hover{color:var(--ort)}
+.ptr{position:absolute;top:0;bottom:34px;border-left:2px solid var(--or)}
+.ptr a{position:absolute;top:0;left:-2px;white-space:nowrap;background:var(--or);color:#160700;text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:0 10px 10px 0}
+.ptr.r a{left:auto;right:0;border-radius:10px 0 0 10px}
+.cap{font-size:14px;color:var(--mut);margin:14px 0 0}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,48px);align-items:start}
+.today{padding:20px;display:grid;gap:10px}
 .today h2{margin:0 0 4px}
 .today .btn{justify-content:flex-start;text-align:left}
-.route{list-style:none;margin:0;padding:0}
-.route li{margin:0;border-top:2px solid var(--ink)}
+.route{list-style:none;margin:0;padding:0;overflow:hidden}
+.route li{margin:0;border-top:1px solid var(--ln)}
 .route li:first-child{border-top:0}
-.route a{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(110px,190px);gap:4px 14px;align-items:center;padding:12px 16px;text-decoration:none}
-.route a:hover{background:var(--pk)}
-.no{font-weight:800;font-size:30px;line-height:1}
-.tt b{display:block;font-size:17px}
-.bar{display:block;height:10px;background:var(--tr)}
-.bar i{display:block;height:100%;background:var(--em)}
-.green{background:var(--emb);color:var(--emt)}
-.green .mut,.green small{color:inherit}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s}
-.steps li{margin:0;padding:16px 18px 18px;border:2px solid currentColor;margin:-1px;counter-increment:s}
-.steps li::before{content:counter(s);font-weight:800;font-size:34px;line-height:1;display:block;margin-bottom:8px}
-.steps b{display:block;margin-bottom:4px}
-.head{background:var(--emb);color:var(--emt)}
-.head .lead{opacity:.95}
-.kick{font-weight:600;margin-bottom:8px}
+.route a{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(110px,180px);gap:4px 14px;align-items:center;padding:12px 18px;text-decoration:none}
+.route a:hover{background:var(--tr)}
+.no{font-weight:500;font-size:26px;line-height:1;color:var(--mut)}
+.tt b{display:block;font-size:17px;font-weight:600}
+.bar{display:block;height:6px;border-radius:3px;background:var(--tr);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or)}
+.green{background:var(--dk);color:var(--dkt)}
+.green .mut,.green small{color:#b9bcc2}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.steps li{margin:0;padding:18px;border:1px solid #33363c;border-radius:14px;counter-increment:s;color:#c9ccd1}
+.steps li::before{content:counter(s);font-weight:500;font-size:34px;line-height:1;display:block;margin-bottom:10px;color:var(--or)}
+.steps b{display:block;margin-bottom:4px;color:#fff}
+.head{background:var(--dk);color:var(--dkt)}
+.head .lead{color:#b9bcc2}
+.kick{font-weight:500;margin-bottom:8px;color:var(--or)}
 .sub{display:flex;gap:8px;margin-top:20px}
-.sub button{flex:none;font:inherit;font-weight:600;min-height:44px;padding:0 14px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sub button{flex:none;font:inherit;font-weight:500;min-height:44px;padding:0 16px;border:1px solid #3a3d44;border-radius:999px;background:transparent;color:inherit;cursor:pointer}
+.sub button:hover{border-color:var(--or)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;max-width:720px;margin-top:16px}
 .pick label{grid-column:1/-1;margin:0}
-.head input,.head select{background:var(--bg);color:var(--ink);border-color:var(--emt)}
-.head .btn{background:var(--emt);color:var(--emb);border-color:var(--emt)}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.head input,.head select{background:#1d1f23;color:#fff;border-color:#3a3d44}
+.head .btn{background:var(--or);color:#160700;border-color:var(--or)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
 .sin p{max-width:68ch}
-.keys li::marker{color:var(--em)}
-.frm{padding:18px}
-.les article{padding:24px 0 8px;border-top:2px solid var(--ink)}
+.keys li::marker{color:var(--or)}
+.frm{padding:20px}
+.les article{padding:28px 0 8px;border-top:1px solid var(--ln)}
 .les article:first-of-type{border-top:0;padding-top:8px}
-.les p{max-width:70ch;font-size:17px}
-.les h3{font-size:clamp(21px,2.4vw,26px);margin-bottom:12px}
-.dn{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
-.pdf{margin:0 0 14px;font-size:15px}
-.src{font-size:13px;color:var(--mut);white-space:nowrap;text-decoration:none;border-bottom:1px solid currentColor}
-.src:hover{color:var(--ink)}
-.brev{padding:clamp(18px,3vw,28px);background:var(--tr)}
+.les p{max-width:70ch;font-size:17px;line-height:1.7}
+.les h3{font-size:clamp(22px,2.4vw,27px);margin-bottom:12px}
+.dn{display:block;font-size:14px;font-weight:500;color:var(--ort);margin-bottom:6px;letter-spacing:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.acts .btn{font-size:15px;min-height:40px;padding:8px 14px}
+.src{font-size:13px;color:var(--mut);white-space:nowrap;text-decoration:none;border-bottom:1px solid var(--ln)}
+.src:hover{color:var(--ort);border-color:currentColor}
+.brev{padding:clamp(18px,3vw,28px)}
 @media(min-width:901px){.stick{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
-.f{padding:12px 0;border-top:1px solid var(--tr)}
+.f{padding:12px 0;border-top:1px solid var(--ln)}
 .f:first-of-type{border-top:0}
-.f b{display:block}
+.f b{display:block;font-weight:600}
 .katex-display{overflow-x:auto;overflow-y:hidden;margin:.4em 0;padding:2px 0}
-.pinkb{background:var(--pk)}
+.pinkb{background:var(--pn);border-block:1px solid var(--ln)}
+.pinkb h2{color:var(--ort)}
 .pinkb ol{max-width:76ch}
-.err{padding:18px;background:var(--pk)}
+.err{padding:20px}
+.err h2{color:var(--ort)}
 .q{padding:16px 18px;margin-bottom:12px}
-.q.good{border-color:var(--em)}
-.q.bad{border-color:var(--hot)}
+.q.good{border-color:var(--ink)}
+.q.bad{border-color:var(--or)}
 .opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.opt:hover:not(:disabled){background:var(--tr)}
-.opt.ok{background:var(--em);color:#04140d;border-color:var(--em);opacity:1}
-.opt.ko{background:var(--pk);color:var(--ink);opacity:1}
+.opt{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);opacity:1}
+.opt.ok::after{content:"  ✓"}
+.opt.ko{border-color:var(--or);color:var(--ort);opacity:1}
+.opt.ko::after{content:"  ✗"}
 .opt:disabled{cursor:default}
 .num{display:grid;grid-template-columns:minmax(0,220px) auto;gap:8px}
-.sol:not(:empty){margin-top:12px;padding-top:10px;border-top:1px solid var(--tr)}
-.score{font-weight:700}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 6px;background:var(--tr)}
-.endq{padding:18px;background:var(--pk)}
-.endq b{font-size:36px;margin-right:8px}
+.sol:not(:empty){margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
+.score{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--tr)}
+.endq{padding:20px}
+.endq b{font-size:40px;font-weight:500;margin-right:8px;color:var(--ort)}
 .nav2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .fc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
 .card{padding:clamp(20px,3vw,32px);min-height:320px;display:flex;flex-direction:column;gap:16px}
-.front{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2}
-.back{font-size:18px;padding:16px;background:var(--tr)}
+.front{font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.25}
+.back{font-size:18px;padding:16px;border-radius:10px;background:var(--tr)}
 .rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .done{padding:24px}
-.boxes{padding:18px}
+.boxes{padding:20px}
 .bx{display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bx b{text-align:right}
 .fg{margin-bottom:28px}
 .fg h2 a{text-decoration:none}
-.fr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 20px;padding:12px 16px;border-top:1px solid var(--tr)}
+.fr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 20px;padding:12px 18px;border-top:1px solid var(--ln)}
 .fr:first-child{border-top:0}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.calc{padding:18px;display:grid;gap:10px;align-content:start}
+.calc{padding:20px;display:grid;gap:10px;align-content:start}
 .calc h2{margin:0}
-.out{border-top:2px solid var(--ink);padding-top:10px}
+.out{border-top:1px solid var(--ln);padding-top:10px}
 .out dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin:0}
 .out dt{color:var(--mut)}
-.out dd{margin:0;font-weight:700;text-align:right}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--tr)}
+.out dd{margin:0;font-weight:600;text-align:right}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--ln)}
 th:first-child,td:first-child{text-align:left}
-.warn{color:var(--hot);font-weight:700}
-.errl li{padding:14px 16px}
-footer{border-top:2px solid var(--ink)}
+.warn{color:var(--ort);font-weight:600}
+.errl li{padding:14px 18px}
+footer{border-top:1px solid var(--ln);padding-bottom:96px}
 footer p{max-width:80ch;font-size:14px;color:var(--mut)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:50;font:inherit;font-weight:600;min-height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--or);color:#160700;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.chat{position:fixed;right:16px;bottom:16px;z-index:60;width:min(440px,calc(100vw - 32px));height:min(660px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--pn);border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 48px rgb(0 0 0/.3);overflow:hidden}
+.chat[hidden],.fab[hidden]{display:none}
+.chh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--dk);color:var(--dkt)}
+.chh b{font-weight:600}
+.chh span{flex:1;font-size:13px;color:#b9bcc2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chh button{font:inherit;font-size:14px;min-height:40px;min-width:40px;padding:0 10px;background:transparent;color:inherit;border:1px solid #3a3d44;border-radius:8px;cursor:pointer}
+.tlog{flex:1;overflow:auto;padding:14px 16px;overscroll-behavior:contain}
+.m{margin:0 0 12px;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:94%}
+.m.u{background:var(--ink);color:var(--bg);margin-left:auto;width:fit-content}
+.m.a{background:var(--tr)}
+.m.a a{color:var(--ort)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--ln);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
+.chips button:hover{border-color:var(--or)}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px;border-top:1px solid var(--ln)}
+.tf textarea{min-height:48px;max-height:140px}
 @media(max-width:900px){.hg,.two,.fc{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.route a{grid-template-columns:40px minmax(0,1fr)}.route .pr{grid-column:2}.fr{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:600px){.chat{inset:0;width:auto;height:auto;border-radius:0;border:0}.tk{font-size:13px;min-width:22px}}
+@media(max-width:560px){.route a{grid-template-columns:34px minmax(0,1fr)}.route .pr{grid-column:2}.fr{grid-template-columns:minmax(0,1fr)}.lab{grid-template-columns:minmax(0,1fr)}.num{grid-template-columns:minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -148,6 +189,10 @@ footer p{max-width:80ch;font-size:14px;color:var(--mut)}
 <nav aria-label="Sezioni"><a href="#percorso">Percorso</a><a href="#formulario">Formulario</a><a href="#quiz">Quiz</a><a href="#flashcard">Flashcard</a><a href="#laboratorio">Laboratorio</a><a href="#errata">Errata</a></nav></div></header>
 <main id="app"><section class="band"><div class="wrap"><h1>Statistica, dalla prima tabella al modello AR</h1><p class="lead">Caricamento del percorso di studio…</p></div></section></main>
 <footer class="band"><div class="wrap"><p>Costruito dalle 38 dispense del corso: sintesi, esempi e domande sono riformulati, non copiati. Nelle dispense le formule sono immagini, quindi qui sono ricostruite con la notazione del corso: in caso di dubbio fa fede la dispensa. Le lezioni 1, 27 e 29 (introduzione ed esercitazioni) non hanno dispensa. I tuoi progressi restano solo in questo browser.</p></div></footer>
+<button id="tbtn" class="fab" aria-controls="tutor">Chiedi al tutor</button>
+<aside id="tutor" class="chat" hidden aria-label="Tutor di statistica"><div class="chh"><b>Tutor</b><span id="tctx"></span><button id="tnew">Nuova chat</button><button id="tx" aria-label="Chiudi il tutor">✕</button></div>
+<div id="tlog" class="tlog" aria-live="polite"></div>
+<form id="tf" class="tf"><textarea id="tin" rows="2" placeholder="Fai una domanda sul corso…" aria-label="Domanda per il tutor"></textarea><button class="btn go" id="tsend">Invia</button></form></aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="lezioni.js"></script>
@@ -389,19 +434,31 @@ const status=m=>qb(m)>=80?'Padroneggiato':(qb(m)>0||CARDS.some(c=>c.m===m.id&&st
 function vPercorso(){
  const tot=Math.round(M.reduce((a,m)=>a+mast(m),0)/M.length),due=CARDS.filter(isDue),nuove=due.filter(c=>!st.c[c.id]).length;
  const next=M.find(m=>status(m)!=='Padroneggiato')||M[0],ex=st.r.esame;
- return `<section class="band"><div class="wrap hg"><div>
-<h1>Statistica, dalla prima tabella al modello AR</h1>
-<p class="lead">Le 38 dispense del corso riorganizzate in 11 moduli. Per ognuno: le lezioni spiegate per esteso con il link a ogni PDF, una sintesi per il ripasso, formule, un esempio svolto, le trappole tipiche e un quiz. Le flashcard tornano quando stai per dimenticarle.</p>
-<div class="kpi"><div><b>${tot}%</b><span>padronanza complessiva</span></div><div><b>${M.filter(m=>status(m)==='Padroneggiato').length}/11</b><span>moduli padroneggiati</span></div><div><b>${due.length}</b><span>flashcard per oggi</span></div></div>
-<div class="today box"><h2>Oggi</h2><a class="btn" href="#modulo-${next.id}">Studia il modulo ${next.id}: ${next.t}</a><a class="btn alt" href="#flashcard">Ripassa ${due.length} flashcard${nuove?` (${nuove} nuove)`:''}</a><a class="btn alt" href="#quiz">Simulazione d'esame${ex?` · ultima ${ex.p}%`:''}</a></div>
-</div><div><ol class="route box" aria-label="Moduli del corso">${M.map(m=>`<li><a href="#modulo-${m.id}"><span class="no">${m.id}</span><span class="tt"><b>${m.t}</b><small>${m.l} · ${m.y}</small></span><span class="pr"><span class="bar"><i style="width:${mast(m)}%"></i></span><small>${status(m)} · ${mast(m)}%</small></span></a></li>`).join('')}</ol>
+ const pos=k=>4+(k-1)*9.2,px=pos(next.id)*10,P=[];
+ for(let x=0;x<=1000;x+=10){const z=x/1000*6.4-3.2;P.push([x,(290-250*Math.exp(-z*z/2)).toFixed(1)])}
+ const B=P.map(([x])=>{const z=x/1000*6.4-3.2;return[x,(290-150*Math.exp(-z*z/(2*2.4))).toFixed(1)]});
+ const L=a=>a.map((q,j)=>(j?'L':'M')+q[0]+' '+q[1]).join(''),A=P.filter(q=>q[0]<=px),sg=[-2,-1,0,1,2].map(z=>(z+3.2)/6.4*1000);
+ return `<section class="band hero"><div class="wrap"><div class="hrow"><h1>Statistica, dalla prima tabella al modello AR</h1>
+<div class="kpi"><div><b class="o">${tot}%</b><span>padronanza del corso</span></div><div><b>${M.filter(m=>status(m)==='Padroneggiato').length}/11</b><span>moduli padroneggiati</span></div><div><b>${due.length}</b><span>flashcard per oggi</span></div></div></div>
+<div class="curve"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff4f00"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pn)"/><stop offset="1" stop-color="var(--tr)"/></linearGradient></defs>
+<path d="${L(B)}L1000 290L0 290Z" fill="var(--tr)" opacity=".7"/>
+<path d="${L(P)}L1000 290L0 290Z" fill="url(#gB)"/>
+${sg.map(x=>`<line x1="${x}" x2="${x}" y1="40" y2="290" stroke="var(--ln)" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/>`).join('')}
+<path d="${L(A)}L${px} 290L0 290Z" fill="url(#gA)"/>
+<path d="${L(P)}" fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="0" x2="1000" y1="290" y2="290" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+<div class="ptr${next.id>6?' r':''}" style="left:${pos(next.id)}%"><a href="#modulo-${next.id}">Ora: ${next.id} · ${next.t} →</a></div>
+${M.map(m=>`<a class="tk${status(m)==='Padroneggiato'?' ok':''}" href="#modulo-${m.id}" style="left:${pos(m.id)}%" title="${m.t}">${m.id}</a>`).join('')}</div>
+<p class="cap">Gli 11 moduli lungo la curva: l'area arancione è il tratto di corso che hai già alle spalle.</p></div></section>
+<section class="band"><div class="wrap hg"><div class="today box"><h2>Oggi</h2><a class="btn go" href="#modulo-${next.id}">Studia il modulo ${next.id}: ${next.t}</a><a class="btn alt" href="#flashcard">Ripassa ${due.length} flashcard${nuove?` (${nuove} nuove)`:''}</a><a class="btn alt" href="#quiz">Simulazione d'esame${ex?` · ultima ${ex.p}%`:''}</a><button class="btn alt" data-ask="Da dove mi conviene iniziare a studiare? Fammi un piano.">Chiedi al tutor da dove iniziare</button></div>
+<div><ol class="route box" aria-label="Moduli del corso">${M.map(m=>`<li><a href="#modulo-${m.id}"><span class="no">${m.id}</span><span class="tt"><b>${m.t}</b><small>${m.l} · ${m.y}</small></span><span class="pr"><span class="bar"><i style="width:${mast(m)}%"></i></span><small>${status(m)} · ${mast(m)}%</small></span></a></li>`).join('')}</ol>
 <p class="mut" style="margin-top:8px;font-size:14px">Padronanza = 60% miglior quiz del modulo + 40% flashcard consolidate.</p></div></div></section>
 <section class="band green"><div class="wrap"><h2>Come usarlo</h2><ol class="steps">${STEPS.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol></div></section>`}
 
 function vModulo(m){const i=m.id;
  return `<section class="band head"><div class="wrap"><p class="kick">Modulo ${i} di 11 · ${m.l}</p><h1>${m.t}</h1><p class="lead">${m.y}</p>
 <div class="scroll sub"><button data-go="s-lez">Lezioni</button><button data-go="s-for">Formule</button><button data-go="s-sin">In breve</button><button data-go="s-es">Esempio</button><button data-go="s-tr">Trappole</button><button data-go="s-quiz">Quiz</button></div></div></section>
-<section class="band"><div class="wrap two"><div id="s-lez" class="les"><h2>Le lezioni</h2><p class="mut">La spiegazione completa, una dispensa alla volta. Ogni paragrafo rimanda al PDF su Drive; dove c'è, il riferimento § e pagina dice dove cercare (Drive apre il PDF dall'inizio).</p>${(LEZ[i]||[]).map(l=>`<article><h3><span class="dn">Dispensa ${l.n}</span>${l.t}</h3><a class="btn alt pdf" href="${pdf(l.n)}" target="_blank" rel="noopener">Apri la dispensa ${l.n} su Drive ↗</a>${l.b.map(p=>{const[t,r]=Array.isArray(p)?p:[p,''];return `<p>${t} <a class="src" href="${pdf(l.n)}" target="_blank" rel="noopener">disp. ${l.n}${r?' · '+r:''} ↗</a></p>`}).join('')}</article>`).join('')}</div>
+<section class="band"><div class="wrap two"><div id="s-lez" class="les"><h2>Le lezioni</h2><p class="mut">La spiegazione completa, una dispensa alla volta. Ogni paragrafo rimanda al PDF su Drive; dove c'è, il riferimento § e pagina dice dove cercare (Drive apre il PDF dall'inizio).</p>${(LEZ[i]||[]).map(l=>`<article><h3><span class="dn">Dispensa ${l.n}</span>${l.t}</h3><div class="acts"><a class="btn alt" href="${pdf(l.n)}" target="_blank" rel="noopener">Apri la dispensa ${l.n} su Drive ↗</a><button class="btn alt" data-ask="Spiegami meglio la dispensa ${l.n}, «${l.t}», partendo dalle basi.">Chiedi al tutor</button></div>${l.b.map(p=>{const[t,r]=Array.isArray(p)?p:[p,''];return `<p>${t} <a class="src" href="${pdf(l.n)}" target="_blank" rel="noopener">disp. ${l.n}${r?' · '+r:''} ↗</a></p>`}).join('')}</article>`).join('')}</div>
 <aside id="s-for" class="box frm stick"><h2>Formule</h2>${m.f.map(f=>`<div class="f"><b>${f[0]}</b>${fx(f[1])}${f[2]?`<small>${f[2]}</small>`:''}</div>`).join('')}</aside></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div id="s-sin" class="box brev two"><div class="sin"><h2>In breve, per il ripasso</h2>${m.s}</div><div><h2>Idee chiave</h2><ul class="keys">${m.k.map(k=>`<li>${k}</li>`).join('')}</ul></div></div></div></section>
 <section class="band pinkb" id="s-es"><div class="wrap"><h2>Esempio svolto: ${m.e.t}</h2><p>${m.e.q}</p><ol>${m.e.p.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>
@@ -517,6 +574,46 @@ document.addEventListener('keydown',e=>{const t=e.target;
  else if(shown&&['1','2','3'].includes(e.key))rate(+e.key-1)});
 addEventListener('hashchange',route);
 route();
+/* Tutor: chiede a Claude tramite la capacità "sample" della pagina su claude.ai */
+const ART='https://claude.ai/artifact/RxKhrXSQy5DqVawQouFBZY';
+const tutor=document.getElementById('tutor'),tbtn=document.getElementById('tbtn'),tlog=document.getElementById('tlog'),tin=document.getElementById('tin'),tctx=document.getElementById('tctx');
+let smpP=null,chat=[],busy=false,ctl=null,chatMod=null;
+const getS=()=>smpP||(smpP=(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null));
+const plain=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+const curMod=()=>{const mm=location.hash.match(/^#modulo-(\d+)$/);return mm?M[+mm[1]-1]:null};
+const SYS='Sei il tutor di Statistica di uno studente universitario (corso di Statistica descrittiva e inferenziale, Università Mercatorum, 38 dispense in 11 moduli). Rispondi sempre in italiano, in modo discorsivo e chiaro, come un buon docente a ricevimento: prima l\'intuizione, poi la formula, poi un piccolo esempio numerico. Usa la notazione del corso. Scrivi le formule in LaTeX tra $...$ (o $$...$$ per quelle in evidenza). Scrivi testo semplice: niente titoli markdown, niente asterischi, niente tabelle. Vai a capo tra un paragrafo e l\'altro. Se lo studente chiede un esercizio, proponilo senza soluzione e correggi la sua risposta quando la manda. Se chiede di essere interrogato, fai una domanda alla volta. Se non sei sicuro di cosa dica una dispensa, dillo e indica il numero della dispensa da controllare. Resta sulla statistica.';
+function ctxText(){const m=curMod();let c='Indice del corso: '+M.map(x=>x.id+'. '+x.t+' ('+x.l+')').join('; ')+'.';
+ if(m)c+='\n\nLo studente sta studiando il modulo '+m.id+' «'+m.t+'». Sintesi del modulo: '+plain(m.s)+'\n\nTesto delle lezioni del modulo:\n'+(LEZ[m.id]||[]).map(l=>'Dispensa '+l.n+' – '+l.t+': '+l.b.map(p=>plain(Array.isArray(p)?p[0]:p)).join(' ')).join('\n')+((m.x||[]).length?'\n\nErrori noti nelle dispense: '+plain(m.x.join(' ')):'');
+ else c+='\n\nLo studente è nella sezione «'+(location.hash.slice(1)||'percorso')+'» della pagina.';return c}
+function msg(role,text){const d=document.createElement('div');d.className='m '+role;d.textContent=text;tlog.append(d);tlog.scrollTop=tlog.scrollHeight;return d}
+const CHIPS=['Spiegami questo argomento partendo dalle basi','Fammi un esercizio da svolgere','Interrogami con una domanda alla volta','Qual è l\'errore più comune all\'esame qui?'];
+function empty(){const m=curMod();tlog.innerHTML='';const d=msg('a',m?'Ciao! Vedo che stai studiando il modulo '+m.id+', «'+m.t+'». Chiedimi qualsiasi cosa: una spiegazione più semplice, un esempio, un esercizio, o di interrogarti.':'Ciao! Sono il tutor del corso. Chiedimi una spiegazione, un esercizio o di interrogarti su qualsiasi modulo.');
+ const c=document.createElement('div');c.className='chips';CHIPS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.ask=t;c.append(b)});d.after(c)}
+function openTutor(q){tutor.hidden=false;tbtn.hidden=true;const m=curMod();tctx.textContent=m?'Modulo '+m.id+' · '+m.t:'Tutto il corso';if(!chat.length)empty();if(q){tin.value=q;send()}else tin.focus()}
+function closeTutor(){tutor.hidden=true;tbtn.hidden=false;tbtn.focus()}
+async function send(){const q=tin.value.trim();if(!q||busy)return;busy=true;tin.value='';
+ tlog.querySelector('.chips')?.remove();msg('u',q);const d=msg('a','Collegamento al tutor…');
+ const s=await getS();
+ if(!s){d.textContent=window.claude?'Il tutor non è disponibile in questo momento, oppure non hai dato il permesso. Ricarica la pagina e riprova.':'Il tutor usa il tuo account Claude, quindi funziona nella versione della pagina su claude.ai: ';
+  if(!window.claude){const a=document.createElement('a');a.href=ART;a.target='_blank';a.rel='noopener';a.textContent='apri la pagina su claude.ai ↗';d.append(a,'. Lì trovi lo stesso tasto «Chiedi al tutor».')}
+  busy=false;return}
+ const m=curMod(),mid=m?m.id:0;let content=q;
+ if(!chat.length)content=SYS+'\n\n'+ctxText()+'\n\nDomanda dello studente: '+q;
+ else if(mid!==chatMod)content='(Lo studente ora è passato a un\'altra parte del corso.)\n'+ctxText()+'\n\nDomanda dello studente: '+q;
+ chatMod=mid;chat.push({role:'user',content});d.textContent='Sto pensando…';ctl=new AbortController();
+ try{const r=await s(chat,{cache:false,signal:ctl.signal,onText:({text})=>{d.textContent=text;tlog.scrollTop=tlog.scrollHeight}});
+  d.textContent=r.text;chat.push({role:'assistant',content:r.text});tex(d)}
+ catch(e){chat.pop();if(e?.name==='AbortError'){d.textContent='(Interrotto.)'}
+  else d.textContent=e?.code==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':e?.code==='rate_limited'?'Troppe domande in poco tempo: aspetta un minuto e riprova.':'Qualcosa è andato storto: '+(e?.message||'errore sconosciuto')+'. Riprova.'}
+ busy=false;ctl=null;tlog.scrollTop=tlog.scrollHeight}
+tbtn.onclick=()=>openTutor();
+document.getElementById('tx').onclick=closeTutor;
+document.getElementById('tnew').onclick=()=>{ctl?.abort();chat=[];chatMod=null;busy=false;empty();tin.focus()};
+document.getElementById('tf').onsubmit=e=>{e.preventDefault();send()};
+tin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+tutor.addEventListener('keydown',e=>{if(e.key==='Escape')closeTutor()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)openTutor(a.dataset.ask)});
+addEventListener('hashchange',()=>{if(!tutor.hidden){const m=curMod();tctx.textContent=m?'Modulo '+m.id+' · '+m.t:'Tutto il corso'}});
 }
 </script>
 </body>
