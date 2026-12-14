@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio di Statistica</title>
-<meta name="claude:search" content="Sistema di studio interattivo per un corso universitario di Statistica descrittiva e inferenziale, diviso in undici moduli. Ogni modulo ha sintesi, formule, esempio svolto, trappole e quiz corretto al momento; ci sono flashcard a ripetizione dilazionata, un formulario ricercabile e calcolatrici per gli esercizi. Pagina bianca a blocchi verde smeraldo e rosa, come una confezione di farmaco; simile a un quaderno di ripasso o a un'app di quiz e flashcard.">
+<meta name="claude:search" content="Sistema di studio interattivo per un corso universitario di Statistica descrittiva e inferenziale, diviso in undici moduli. Ogni modulo ha lezioni discorsive con rimandi ai PDF delle dispense, sintesi, formule, esempio svolto, trappole e quiz corretto al momento; ci sono flashcard a ripetizione dilazionata, un formulario ricercabile e calcolatrici per gli esercizi. Pagina bianca a blocchi verde smeraldo e rosa, come una confezione di farmaco; simile a un quaderno di ripasso o a un'app di quiz e flashcard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
@@ -78,6 +78,16 @@ label{font-weight:600;display:block;margin-bottom:4px}
 .sin p{max-width:68ch}
 .keys li::marker{color:var(--em)}
 .frm{padding:18px}
+.les article{padding:24px 0 8px;border-top:2px solid var(--ink)}
+.les article:first-of-type{border-top:0;padding-top:8px}
+.les p{max-width:70ch;font-size:17px}
+.les h3{font-size:clamp(21px,2.4vw,26px);margin-bottom:12px}
+.dn{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.pdf{margin:0 0 14px;font-size:15px}
+.src{font-size:13px;color:var(--mut);white-space:nowrap;text-decoration:none;border-bottom:1px solid currentColor}
+.src:hover{color:var(--ink)}
+.brev{padding:clamp(18px,3vw,28px);background:var(--tr)}
+@media(min-width:901px){.stick{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
 .f{padding:12px 0;border-top:1px solid var(--tr)}
 .f:first-of-type{border-top:0}
 .f b{display:block}
@@ -140,6 +150,7 @@ footer p{max-width:80ch;font-size:14px;color:var(--mut)}
 <footer class="band"><div class="wrap"><p>Costruito dalle 38 dispense del corso: sintesi, esempi e domande sono riformulati, non copiati. Nelle dispense le formule sono immagini, quindi qui sono ricostruite con la notazione del corso: in caso di dubbio fa fede la dispensa. Le lezioni 1, 27 e 29 (introduzione ed esercitazioni) non hanno dispensa. I tuoi progressi restano solo in questo browser.</p></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="lezioni.js"></script>
 <script>
 {
 const R=String.raw;
@@ -363,6 +374,9 @@ const fmt=(x,d=4)=>Number.isFinite(x)?x.toLocaleString('it-IT',{maximumFractionD
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>{try{return katex.renderToString(s,{displayMode:true,throwOnError:false})}catch(e){return '<code>'+esc(s)+'</code>'}};
 const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const LEZ=window.LEZ||{},DRV=window.DRIVE||{};
+const pdf=n=>'https://drive.google.com/file/d/'+DRV[n]+'/view';
+const lk=s=>s.replace(/Lezione (\d+)/g,(a,n)=>DRV[n]?`<a href="${pdf(n)}" target="_blank" rel="noopener">${a} ↗</a>`:a);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const CARDS=M.flatMap(m=>m.c.map((c,i)=>({id:m.id+'-'+i,m:m.id,f:c[0],b:c[1]})));
 const ALLQ=M.flatMap(m=>m.q.map(q=>Object.assign({},q,{q:'<span class="tag">M'+m.id+'</span> '+q.q})));
@@ -377,7 +391,7 @@ function vPercorso(){
  const next=M.find(m=>status(m)!=='Padroneggiato')||M[0],ex=st.r.esame;
  return `<section class="band"><div class="wrap hg"><div>
 <h1>Statistica, dalla prima tabella al modello AR</h1>
-<p class="lead">Le 38 dispense del corso riorganizzate in 11 moduli. Per ognuno: sintesi, formule, un esempio svolto, le trappole tipiche e un quiz. Le flashcard tornano quando stai per dimenticarle.</p>
+<p class="lead">Le 38 dispense del corso riorganizzate in 11 moduli. Per ognuno: le lezioni spiegate per esteso con il link a ogni PDF, una sintesi per il ripasso, formule, un esempio svolto, le trappole tipiche e un quiz. Le flashcard tornano quando stai per dimenticarle.</p>
 <div class="kpi"><div><b>${tot}%</b><span>padronanza complessiva</span></div><div><b>${M.filter(m=>status(m)==='Padroneggiato').length}/11</b><span>moduli padroneggiati</span></div><div><b>${due.length}</b><span>flashcard per oggi</span></div></div>
 <div class="today box"><h2>Oggi</h2><a class="btn" href="#modulo-${next.id}">Studia il modulo ${next.id}: ${next.t}</a><a class="btn alt" href="#flashcard">Ripassa ${due.length} flashcard${nuove?` (${nuove} nuove)`:''}</a><a class="btn alt" href="#quiz">Simulazione d'esame${ex?` · ultima ${ex.p}%`:''}</a></div>
 </div><div><ol class="route box" aria-label="Moduli del corso">${M.map(m=>`<li><a href="#modulo-${m.id}"><span class="no">${m.id}</span><span class="tt"><b>${m.t}</b><small>${m.l} · ${m.y}</small></span><span class="pr"><span class="bar"><i style="width:${mast(m)}%"></i></span><small>${status(m)} · ${mast(m)}%</small></span></a></li>`).join('')}</ol>
@@ -386,11 +400,12 @@ function vPercorso(){
 
 function vModulo(m){const i=m.id;
  return `<section class="band head"><div class="wrap"><p class="kick">Modulo ${i} di 11 · ${m.l}</p><h1>${m.t}</h1><p class="lead">${m.y}</p>
-<div class="scroll sub"><button data-go="s-sin">Sintesi</button><button data-go="s-for">Formule</button><button data-go="s-es">Esempio</button><button data-go="s-tr">Trappole</button><button data-go="s-quiz">Quiz</button></div></div></section>
-<section class="band"><div class="wrap two"><div id="s-sin" class="sin"><h2>Sintesi</h2>${m.s}<h2>Idee chiave</h2><ul class="keys">${m.k.map(k=>`<li>${k}</li>`).join('')}</ul></div>
-<aside id="s-for" class="box frm"><h2>Formule</h2>${m.f.map(f=>`<div class="f"><b>${f[0]}</b>${fx(f[1])}${f[2]?`<small>${f[2]}</small>`:''}</div>`).join('')}</aside></div></section>
+<div class="scroll sub"><button data-go="s-lez">Lezioni</button><button data-go="s-for">Formule</button><button data-go="s-sin">In breve</button><button data-go="s-es">Esempio</button><button data-go="s-tr">Trappole</button><button data-go="s-quiz">Quiz</button></div></div></section>
+<section class="band"><div class="wrap two"><div id="s-lez" class="les"><h2>Le lezioni</h2><p class="mut">La spiegazione completa, una dispensa alla volta. Ogni paragrafo rimanda al PDF su Drive; dove c'è, il riferimento § e pagina dice dove cercare (Drive apre il PDF dall'inizio).</p>${(LEZ[i]||[]).map(l=>`<article><h3><span class="dn">Dispensa ${l.n}</span>${l.t}</h3><a class="btn alt pdf" href="${pdf(l.n)}" target="_blank" rel="noopener">Apri la dispensa ${l.n} su Drive ↗</a>${l.b.map(p=>{const[t,r]=Array.isArray(p)?p:[p,''];return `<p>${t} <a class="src" href="${pdf(l.n)}" target="_blank" rel="noopener">disp. ${l.n}${r?' · '+r:''} ↗</a></p>`}).join('')}</article>`).join('')}</div>
+<aside id="s-for" class="box frm stick"><h2>Formule</h2>${m.f.map(f=>`<div class="f"><b>${f[0]}</b>${fx(f[1])}${f[2]?`<small>${f[2]}</small>`:''}</div>`).join('')}</aside></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div id="s-sin" class="box brev two"><div class="sin"><h2>In breve, per il ripasso</h2>${m.s}</div><div><h2>Idee chiave</h2><ul class="keys">${m.k.map(k=>`<li>${k}</li>`).join('')}</ul></div></div></div></section>
 <section class="band pinkb" id="s-es"><div class="wrap"><h2>Esempio svolto: ${m.e.t}</h2><p>${m.e.q}</p><ol>${m.e.p.map(p=>`<li>${p}</li>`).join('')}</ol></div></section>
-<section class="band"><div class="wrap two"><div id="s-tr"><h2>Trappole tipiche</h2><ul>${m.w.map(w=>`<li>${w}</li>`).join('')}</ul></div>${m.x?`<div class="box err"><h2>Errori nella dispensa</h2><ul>${m.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div></section>
+<section class="band"><div class="wrap two"><div id="s-tr"><h2>Trappole tipiche</h2><ul>${m.w.map(w=>`<li>${w}</li>`).join('')}</ul></div>${m.x?`<div class="box err"><h2>Errori nella dispensa</h2><ul>${m.x.map(x=>`<li>${lk(x)}</li>`).join('')}</ul></div>`:''}</div></section>
 <section class="band" id="s-quiz" style="padding-top:0"><div class="wrap"><h2>Quiz del modulo${qb(m)?` · migliore ${qb(m)}%`:''}</h2><div id="qz"></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap nav2">${i>1?`<a class="btn alt" href="#modulo-${i-1}">← Modulo ${i-1}</a>`:'<span></span>'}<a class="btn alt" href="#flashcard" data-fm="${i}">Flashcard del modulo</a>${i<11?`<a class="btn" href="#modulo-${i+1}">Modulo ${i+1} →</a>`:'<a class="btn" href="#quiz">Simulazione d\'esame</a>'}</div></section>`}
 
@@ -470,7 +485,7 @@ function calc(id){const o=document.getElementById('o-'+id),bad=m=>{o.innerHTML=`
 
 function vErr(){const E=M.flatMap(m=>(m.x||[]).map(x=>[m,x]));
  return `<section class="band head"><div class="wrap"><h1>Errori trovati nelle dispense</h1><p class="lead">${E.length} punti in cui testo e calcoli non tornano, ricontrollati a mano. Se all'esame trovi lo stesso esercizio, fidati del procedimento.</p></div></section>
-<section class="band"><div class="wrap"><ol class="route box errl">${E.map(([m,x])=>`<li><a href="#modulo-${m.id}"><b>Modulo ${m.id} · ${m.t}</b></a><p style="margin:6px 0 0">${x}</p></li>`).join('')}</ol></div></section>`}
+<section class="band"><div class="wrap"><ol class="route box errl">${E.map(([m,x])=>`<li><a href="#modulo-${m.id}"><b>Modulo ${m.id} · ${m.t}</b></a><p style="margin:6px 0 0">${lk(x)}</p></li>`).join('')}</ol></div></section>`}
 
 const V={percorso:vPercorso,formulario:vForm,quiz:vQuiz,flashcard:vFlash,laboratorio:vLab,errata:vErr};
 function route(){let h=location.hash.slice(1)||'percorso';const mm=h.match(/^modulo-(\d+)$/),m=mm&&M[+mm[1]-1];if(!m&&!V[h])h='percorso';
