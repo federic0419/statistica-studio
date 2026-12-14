@@ -574,8 +574,7 @@ document.addEventListener('keydown',e=>{const t=e.target;
  else if(shown&&['1','2','3'].includes(e.key))rate(+e.key-1)});
 addEventListener('hashchange',route);
 route();
-/* Tutor: chiede a Claude tramite la capacità "sample" della pagina su claude.ai */
-const ART='https://claude.ai/artifact/RxKhrXSQy5DqVawQouFBZY';
+/* Tutor: su claude.ai usa la capacità "sample", altrove il server statistica-tutor */
 const tutor=document.getElementById('tutor'),tbtn=document.getElementById('tbtn'),tlog=document.getElementById('tlog'),tin=document.getElementById('tin'),tctx=document.getElementById('tctx');
 let smpP=null,chat=[],busy=false,ctl=null,chatMod=null;
 const getS=()=>smpP||(smpP=(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null));
@@ -591,20 +590,24 @@ function empty(){const m=curMod();tlog.innerHTML='';const d=msg('a',m?'Ciao! Ved
  const c=document.createElement('div');c.className='chips';CHIPS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.ask=t;c.append(b)});d.after(c)}
 function openTutor(q){tutor.hidden=false;tbtn.hidden=true;const m=curMod();tctx.textContent=m?'Modulo '+m.id+' · '+m.t:'Tutto il corso';if(!chat.length)empty();if(q){tin.value=q;send()}else tin.focus()}
 function closeTutor(){tutor.hidden=true;tbtn.hidden=false;tbtn.focus()}
+const API='https://statistica-tutor.onrender.com/api/chat';
+let ctxNow='';
+async function askServer(d){let r;const slow=setTimeout(()=>{if(d.textContent==='Sto pensando…')d.textContent='Sto svegliando il tutor (dopo una pausa ci mette fino a un minuto)…'},4000);
+ try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({context:ctxNow,messages:chat}),signal:ctl.signal})}finally{clearTimeout(slow)}
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw{code:e.error||'http_'+r.status}}
+ const rd=r.body.getReader(),dec=new TextDecoder();let t='';
+ for(;;){const{done,value}=await rd.read();if(done)break;t+=dec.decode(value,{stream:true});d.textContent=t;tlog.scrollTop=tlog.scrollHeight}
+ const k=t.indexOf('[[ERRORE]]');if(k>=0)throw{code:'server',message:t.slice(k+11)};return t}
+async function askSample(d,s){const first=SYS+'\n\n'+ctxNow+'\n\nDomanda dello studente: '+chat[0].content;
+ const r=await s([{role:'user',content:first},...chat.slice(1)],{cache:false,signal:ctl.signal,onText:({text})=>{d.textContent=text;tlog.scrollTop=tlog.scrollHeight}});return r.text}
 async function send(){const q=tin.value.trim();if(!q||busy)return;busy=true;tin.value='';
- tlog.querySelector('.chips')?.remove();msg('u',q);const d=msg('a','Collegamento al tutor…');
- const s=await getS();
- if(!s){d.textContent=window.claude?'Il tutor non è disponibile in questo momento, oppure non hai dato il permesso. Ricarica la pagina e riprova.':'Il tutor usa il tuo account Claude, quindi funziona nella versione della pagina su claude.ai: ';
-  if(!window.claude){const a=document.createElement('a');a.href=ART;a.target='_blank';a.rel='noopener';a.textContent='apri la pagina su claude.ai ↗';d.append(a,'. Lì trovi lo stesso tasto «Chiedi al tutor».')}
-  busy=false;return}
- const m=curMod(),mid=m?m.id:0;let content=q;
- if(!chat.length)content=SYS+'\n\n'+ctxText()+'\n\nDomanda dello studente: '+q;
- else if(mid!==chatMod)content='(Lo studente ora è passato a un\'altra parte del corso.)\n'+ctxText()+'\n\nDomanda dello studente: '+q;
- chatMod=mid;chat.push({role:'user',content});d.textContent='Sto pensando…';ctl=new AbortController();
- try{const r=await s(chat,{cache:false,signal:ctl.signal,onText:({text})=>{d.textContent=text;tlog.scrollTop=tlog.scrollHeight}});
-  d.textContent=r.text;chat.push({role:'assistant',content:r.text});tex(d)}
- catch(e){chat.pop();if(e?.name==='AbortError'){d.textContent='(Interrotto.)'}
-  else d.textContent=e?.code==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':e?.code==='rate_limited'?'Troppe domande in poco tempo: aspetta un minuto e riprova.':'Qualcosa è andato storto: '+(e?.message||'errore sconosciuto')+'. Riprova.'}
+ tlog.querySelector('.chips')?.remove();msg('u',q);const d=msg('a','Sto pensando…');
+ const m=curMod(),mid=m?m.id:0;if(!chat.length||mid!==chatMod){ctxNow=ctxText();chatMod=mid}
+ chat.push({role:'user',content:q});ctl=new AbortController();
+ try{const s=window.claude?await getS():null;const t=s?await askSample(d,s):await askServer(d);
+  d.textContent=t;chat.push({role:'assistant',content:t});tex(d)}
+ catch(e){chat.pop();const c=e?.code;
+  d.textContent=e?.name==='AbortError'?'(Interrotto.)':c==='no_key'?'Il tutor non è ancora attivo: manca la chiave di Claude sul server.':c==='rate_limited'||c==='http_429'?'Troppe domande in poco tempo: aspetta qualche minuto e riprova.':c==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':c==='server'?e.message:'Non riesco a raggiungere il tutor. Controlla la connessione e riprova.'}
  busy=false;ctl=null;tlog.scrollTop=tlog.scrollHeight}
 tbtn.onclick=()=>openTutor();
 document.getElementById('tx').onclick=closeTutor;
