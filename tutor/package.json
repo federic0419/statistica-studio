@@ -1,0 +1,8 @@
+{
+  "name": "statistica-tutor",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.20.0" }
+}
