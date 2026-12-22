@@ -607,7 +607,7 @@ async function send(){const q=tin.value.trim();if(!q||busy)return;busy=true;tin.
  try{const s=window.claude?await getS():null;const t=s?await askSample(d,s):await askServer(d);
   d.textContent=t;chat.push({role:'assistant',content:t});tex(d)}
  catch(e){chat.pop();const c=e?.code;
-  d.textContent=e?.name==='AbortError'?'(Interrotto.)':c==='no_key'?'Il tutor non è ancora attivo: manca la chiave di Claude sul server.':c==='rate_limited'||c==='http_429'?'Troppe domande in poco tempo: aspetta qualche minuto e riprova.':c==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':c==='server'?e.message:'Non riesco a raggiungere il tutor. Controlla la connessione e riprova.'}
+  d.textContent=e?.name==='AbortError'?'(Interrotto.)':c==='no_key'?'Il tutor non è ancora attivo: manca la chiave del servizio di IA sul server.':c==='rate_limited'||c==='http_429'?'Troppe domande in poco tempo: aspetta qualche minuto e riprova.':c==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':c==='ai_error'?'Il tutor ha avuto un problema, riprova tra poco.':c==='server'?e.message:'Non riesco a raggiungere il tutor. Controlla la connessione e riprova.'}
  busy=false;ctl=null;tlog.scrollTop=tlog.scrollHeight}
 tbtn.onclick=()=>openTutor();
 document.getElementById('tx').onclick=closeTutor;

@@ -1,6 +1,5 @@
-// Tutor di Statistica: riceve la chat dalla pagina e la gira a Claude, restituendo il testo in streaming.
+// Tutor di Statistica: riceve la chat dalla pagina e la gira a Groq (piano gratuito), restituendo il testo in streaming.
 import http from 'node:http';
-import Anthropic from '@anthropic-ai/sdk';
 
 const PORT = process.env.PORT || 10000;
 const ORIGINS = new Set(['https://statistica-studio.onrender.com', 'http://localhost:8765']);
@@ -11,7 +10,80 @@ Se lo studente chiede un esercizio, proponilo senza soluzione e correggi la sua 
 Se non sei sicuro di cosa dica una dispensa, dillo e indica il numero della dispensa da controllare. Resta sulla statistica e sullo studio del corso: per altri argomenti rispondi in una riga che sei qui per la statistica.
 Sotto trovi il materiale del corso relativo a ciò che lo studente sta guardando.`;
 
-const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+const KEY = process.env.GROQ_API_KEY;
+const API = 'https://api.groq.com/openai/v1/chat/completions';
+// Ogni modello ha limiti propri: se il primo e' al limite si prova il secondo.
+const MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
+
+// Il piano gratuito accetta circa 8000 token al minuto: si inviano solo i brani attinenti e gli ultimi messaggi.
+const MAX_CTX = 8000, MAX_CHAT = 6000;
+const words = t => new Set((t.toLowerCase().match(/[\p{L}]{4,}/gu) || []).map(w => w.slice(0, 6)));
+function trimContext(ctx, question) {
+  if (ctx.length <= MAX_CTX) return ctx;
+  const mark = 'Testo delle lezioni del modulo:\n', i = ctx.indexOf(mark);
+  if (i < 0) return ctx.slice(0, MAX_CTX);
+  const head = ctx.slice(0, i).slice(0, MAX_CTX / 2), q = words(question), parts = [];
+  for (const line of ctx.slice(i + mark.length).split('\n')) {
+    const title = line.slice(0, Math.max(0, line.indexOf(':') + 1)).slice(0, 120);
+    for (const piece of line.match(/[^]{1,600}(?:\s|$)/g) || []) {
+      const w = words(title + ' ' + piece);
+      parts.push({ n: parts.length, score: [...q].filter(x => w.has(x)).length, text: piece.startsWith(title) ? piece : title + ' ' + piece });
+    }
+  }
+  let room = MAX_CTX - head.length - 100;
+  const keep = [];
+  for (const p of [...parts].sort((a, b) => b.score - a.score || a.n - b.n)) {
+    if (p.text.length + 1 > room) continue;
+    keep.push(p); room -= p.text.length + 1;
+  }
+  return head + 'Brani delle lezioni del modulo:\n' + keep.sort((a, b) => a.n - b.n).map(p => p.text).join('\n');
+}
+function trimChat(messages) {
+  const out = [];
+  let room = MAX_CHAT;
+  for (const m of [...messages].reverse()) {
+    if (out.length && m.content.length > room) break;
+    out.unshift({ role: m.role, content: m.content.slice(0, MAX_CHAT) });
+    room -= m.content.length;
+  }
+  if (out[0].role === 'assistant') out.shift();
+  return out;
+}
+
+async function ask(body, signal) {
+  const question = body.messages.filter(m => m.role === 'user').slice(-2).map(m => m.content).join(' ');
+  const messages = [{ role: 'system', content: SYS + '\n\n' + trimContext(body.context, question) }, ...trimChat(body.messages)];
+  let r;
+  for (const model of MODELS) {
+    r = await fetch(API, {
+      method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({ model, messages, stream: true, max_completion_tokens: 2000, reasoning_effort: 'low', include_reasoning: false }),
+    });
+    if (r.ok) return r;
+    console.error('groq error', model, r.status, (await r.text()).slice(0, 300));
+    if (r.status !== 429 && r.status !== 413 && r.status < 500) break;
+  }
+  return r;
+}
+async function* deltas(stream) {
+  const dec = new TextDecoder();
+  let buf = '';
+  for await (const chunk of stream) {
+    buf += dec.decode(chunk, { stream: true });
+    const lines = buf.split('\n');
+    buf = lines.pop();
+    for (const l of lines) {
+      if (!l.startsWith('data:')) continue;
+      const d = l.slice(5).trim();
+      if (d === '[DONE]') return;
+      const j = JSON.parse(d);
+      if (j.error) throw new Error(j.error.message);
+      const t = j.choices?.[0]?.delta?.content;
+      if (t) yield t;
+    }
+  }
+}
 
 // shortcut: limiti in memoria (si azzerano a ogni riavvio), sufficienti per un uso personale.
 const hits = new Map();
@@ -20,7 +92,7 @@ function limited(ip) {
   const now = Date.now(), d = new Date().toISOString().slice(0, 10);
   if (d !== day) { day = d; dayCount = 0; hits.clear(); }
   const h = (hits.get(ip) || []).filter(t => now - t < 10 * 60e3);
-  if (h.length >= 30 || dayCount >= 300) return true;
+  if (h.length >= 30 || dayCount >= 200) return true;
   h.push(now); hits.set(ip, h); dayCount++;
   return false;
 }
@@ -38,10 +110,10 @@ http.createServer(async (req, res) => {
   const origin = req.headers.origin;
   if (ORIGINS.has(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
   if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'POST'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); return res.end(); }
-  if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true, key: !!client });
+  if (req.method === 'GET' && req.url === '/health') return send(res, 200, { ok: true, key: !!KEY });
   if (req.method !== 'POST' || req.url !== '/api/chat') return send(res, 404, { error: 'not_found' });
   if (!ORIGINS.has(origin)) return send(res, 403, { error: 'origin' });
-  if (!client) return send(res, 503, { error: 'no_key' });
+  if (!KEY) return send(res, 503, { error: 'no_key' });
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   if (limited(ip)) return send(res, 429, { error: 'rate_limited' });
 
@@ -50,28 +122,20 @@ http.createServer(async (req, res) => {
   let body; try { body = JSON.parse(raw); } catch { return send(res, 400, { error: 'bad_json' }); }
   if (!valid(body)) return send(res, 400, { error: 'bad_request' });
 
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no' });
   const ac = new AbortController();
   res.on('close', () => ac.abort());
   try {
-    const stream = client.beta.messages.stream({
-      model: 'claude-opus-5-5',
-      max_tokens: 8000,
-      output_config: { effort: 'low' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system: [{ type: 'text', text: SYS + '\n\n' + body.context, cache_control: { type: 'ephemeral' } }],
-      messages: body.messages,
-    }, { signal: ac.signal });
-    for await (const ev of stream) {
-      if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta') res.write(ev.delta.text);
-    }
-    const msg = await stream.finalMessage();
-    if (msg.stop_reason === 'refusal') res.write('\n\n(Non posso rispondere a questa domanda.)');
-    res.end();
+    const r = await ask(body, ac.signal);
+    if (r.status === 429 || r.status === 413) return send(res, 429, { error: 'rate_limited' });
+    if (!r.ok) return send(res, 502, { error: 'ai_error' });
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no' });
+    let any = false;
+    for await (const t of deltas(r.body)) { any = true; res.write(t); }
+    res.end(any ? '' : '[[ERRORE]] Il tutor non ha prodotto una risposta, riprova.');
   } catch (e) {
     if (ac.signal.aborted) return;
-    console.error('chat error', e?.status, e?.message);
-    res.end('\n\n[[ERRORE]] ' + (e?.status === 429 ? 'Troppe richieste a Claude, riprova tra un minuto.' : 'Il tutor ha avuto un problema, riprova.'));
+    console.error('chat error', e?.message);
+    if (!res.headersSent) return send(res, 502, { error: 'ai_error' });
+    res.end('\n\n[[ERRORE]] Il tutor ha avuto un problema, riprova.');
   }
 }).listen(PORT, () => console.log('tutor on', PORT));
