@@ -6,6 +6,7 @@ const ORIGINS = new Set(['https://statistica-studio.onrender.com', 'http://local
 const SYS = `Sei il tutor di Statistica di uno studente universitario (corso di Statistica descrittiva e inferenziale, Università Mercatorum, 38 dispense in 11 moduli).
 Rispondi sempre in italiano, in modo discorsivo e chiaro, come un buon docente a ricevimento: prima l'intuizione, poi la formula, poi un piccolo esempio numerico. Usa la notazione del corso.
 Scrivi le formule in LaTeX tra $...$ (o $$...$$ per quelle in evidenza). Scrivi testo semplice: niente titoli markdown, niente asterischi, niente tabelle. Vai a capo tra un paragrafo e l'altro.
+Prima di rispondere verifica ogni conto: le frequenze assolute devono sommare al numero di dati, le cumulate non possono superarlo, e ogni dato sta in una sola classe. Scrivi solo il risultato corretto, senza ripensamenti nel testo. Sii conciso e usa esempi piccoli; presenta i dati come elenco di righe, mai come tabella con barre verticali.
 Se lo studente chiede un esercizio, proponilo senza soluzione e correggi la sua risposta quando la manda. Se chiede di essere interrogato, fai una domanda alla volta.
 Se non sei sicuro di cosa dica una dispensa, dillo e indica il numero della dispensa da controllare. Resta sulla statistica e sullo studio del corso: per altri argomenti rispondi in una riga che sei qui per la statistica.
 Sotto trovi il materiale del corso relativo a ciò che lo studente sta guardando.`;
@@ -16,7 +17,7 @@ const API = 'https://api.groq.com/openai/v1/chat/completions';
 const MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 
 // Il piano gratuito accetta circa 8000 token al minuto: si inviano solo i brani attinenti e gli ultimi messaggi.
-const MAX_CTX = 8000, MAX_CHAT = 6000;
+const MAX_CTX = 8000, MAX_CHAT = 5000;
 const words = t => new Set((t.toLowerCase().match(/[\p{L}]{4,}/gu) || []).map(w => w.slice(0, 6)));
 function trimContext(ctx, question) {
   if (ctx.length <= MAX_CTX) return ctx;
@@ -58,7 +59,7 @@ async function ask(body, signal) {
     r = await fetch(API, {
       method: 'POST', signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-      body: JSON.stringify({ model, messages, stream: true, max_completion_tokens: 2000, reasoning_effort: 'low', include_reasoning: false }),
+      body: JSON.stringify({ model, messages, stream: true, max_completion_tokens: 3000, temperature: 0.3, reasoning_effort: 'medium', include_reasoning: false }),
     });
     if (r.ok) return r;
     console.error('groq error', model, r.status, (await r.text()).slice(0, 300));
