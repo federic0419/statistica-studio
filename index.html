@@ -418,7 +418,7 @@ const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYe
 const fmt=(x,d=4)=>Number.isFinite(x)?x.toLocaleString('it-IT',{maximumFractionDigits:d}):'—';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fx=s=>{try{return katex.renderToString(s,{displayMode:true,throwOnError:false})}catch(e){return '<code>'+esc(s)+'</code>'}};
-const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
 const LEZ=window.LEZ||{},DRV=window.DRIVE||{};
 const pdf=n=>'https://drive.google.com/file/d/'+DRV[n]+'/view';
 const lk=s=>s.replace(/Lezione (\d+)/g,(a,n)=>DRV[n]?`<a href="${pdf(n)}" target="_blank" rel="noopener">${a} ↗</a>`:a);
@@ -605,7 +605,7 @@ async function send(){const q=tin.value.trim();if(!q||busy)return;busy=true;tin.
  const m=curMod(),mid=m?m.id:0;if(!chat.length||mid!==chatMod){ctxNow=ctxText();chatMod=mid}
  chat.push({role:'user',content:q});ctl=new AbortController();
  try{const s=window.claude?await getS():null;const t=s?await askSample(d,s):await askServer(d);
-  d.textContent=t;chat.push({role:'assistant',content:t});tex(d)}
+  d.textContent=t.replace(/\*\*(.+?)\*\*/g,'$1');chat.push({role:'assistant',content:t});tex(d)}
  catch(e){chat.pop();const c=e?.code;
   d.textContent=e?.name==='AbortError'?'(Interrotto.)':c==='no_key'?'Il tutor non è ancora attivo: manca la chiave del servizio di IA sul server.':c==='rate_limited'||c==='http_429'?'Troppe domande in poco tempo: aspetta qualche minuto e riprova.':c==='not_granted'?'Per usare il tutor devi consentire alla pagina di chiedere a Claude. Riprova e accetta la richiesta.':c==='ai_error'?'Il tutor ha avuto un problema, riprova tra poco.':c==='server'?e.message:'Non riesco a raggiungere il tutor. Controlla la connessione e riprova.'}
  busy=false;ctl=null;tlog.scrollTop=tlog.scrollHeight}
